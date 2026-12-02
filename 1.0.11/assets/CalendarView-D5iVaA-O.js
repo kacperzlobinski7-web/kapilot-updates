@@ -1,4 +1,4 @@
-import { A as Page, B as Icon, D as Field, E as EmptyState, F as Tag, G as useLocale, H as cx, J as useDraft, K as useT, L as TextField, N as Segmented, O as IconButton, P as Sheet, Q as useApp, R as Avatar, S as sanitizeHtml, T as Card, U as core, V as require_jsx_runtime, W as defineStrings, _ as RichEditor, at as dateKey, b as escapeText, bt as require_react, dt as parseKey, ft as sameMonth, g as unpackNotes, h as toHref, ht as weekDays, it as combine, j as PriorityDot, m as packNotes, q as useNow, rt as addDays, tt as useTasks, ut as monthGrid, v as RichView, w as Button, x as isEmptyHtml, xt as __toESM, y as R } from "./index-VPS75fGd.js";
+import { A as Page, B as Icon, D as Field, E as EmptyState, F as Tag, G as useLocale, H as cx, J as useDraft, K as useT, L as TextField, N as Segmented, O as IconButton, P as Sheet, Q as useApp, R as Avatar, S as sanitizeHtml, T as Card, U as core, V as require_jsx_runtime, W as defineStrings, _ as RichEditor, at as dateKey, b as escapeText, bt as require_react, dt as parseKey, ft as sameMonth, g as unpackNotes, h as toHref, ht as weekDays, it as combine, j as PriorityDot, m as packNotes, q as useNow, rt as addDays, tt as useTasks, ut as monthGrid, v as RichView, w as Button, x as isEmptyHtml, xt as __toESM, y as R } from "./index-CYw-QwHo.js";
 // src/renderer/src/features/calendar/model.ts
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var CATEGORIES = [
@@ -763,21 +763,12 @@ function QuickCreate({ day }) {
 					})]
 				}, key))
 			}),
-			q.noteOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RichEditor, {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RichEditor, {
 				value: q.note ?? "",
 				onChange: (note) => patch({ note }),
 				placeholder: r("notePlaceholder"),
-				minHeight: 60,
+				minHeight: 56,
 				testid: "quick-note"
-			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-				type: "button",
-				"data-testid": "quick-add-note",
-				onClick: () => patch({ noteOpen: true }),
-				className: "flex h-7 items-center gap-1.5 rounded-[8px] px-1.5 text-[12px] font-medium text-accent transition-colors hover:bg-fill-2",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
-					name: "doc",
-					size: 13
-				}), r("addNote")]
 			})
 		]
 	});

@@ -1,39 +1,39 @@
 {
-  "version": "1.0.10",
+  "version": "1.0.11",
   "minShell": "1.0.4",
   "files": [
     {
-      "path": "assets/CalendarView-BCHOfRsk.js",
-      "sha256": "ff9f2730c2df869712ed7f49b5483869f307602e82d8c4d04aa04148513c582a"
+      "path": "assets/CalendarView-D5iVaA-O.js",
+      "sha256": "f915d8c1703953000b4a2b39dbea377251c741899f2d6f14b171611633f87d25"
     },
     {
-      "path": "assets/DayStrip-BpqhUtME.js",
-      "sha256": "fbcbb2f343cd5c0c566a1e254f83714ebb5181f8f9fdb09082d0e5fefa47d1bd"
+      "path": "assets/DayStrip-C1qMz5X9.js",
+      "sha256": "7ad61748d01c33b69c3fda7d629e887682c49ac5762713e864f2d5d430bf58ed"
     },
     {
-      "path": "assets/SettingsView-BdOhDuWL.js",
-      "sha256": "a51b18ae8f7708f001fe1ee1820b877f16634c9d6f69ac24995c8885f3608fdb"
+      "path": "assets/SettingsView-huVz_HUm.js",
+      "sha256": "7edbef5e45b0901714ee4097eafeac38e4b44ab57e86dc364bca7f9245224bc8"
     },
     {
-      "path": "assets/StatsView-CXf1yUAc.js",
-      "sha256": "2bb2528ce6dd7c4e6150f5a3d571febfa32ff45f29289865a6ba3de244d434b1"
+      "path": "assets/StatsView-D9G9KHJX.js",
+      "sha256": "f00e76248799368711e8b5b441f29a92b08d34c95510466ac15f20a2a7905aa2"
     },
     {
-      "path": "assets/TodayView-D1YXZAs2.js",
-      "sha256": "750df4a089c27be1823dd342e09e77cbb03a0e8c5846aa15bdae5267c731e3af"
+      "path": "assets/TodayView-BopwuycJ.js",
+      "sha256": "e6de16769a8a6fac17ec2647bb29193c56e98cd889336f61174d1a7c328607f1"
     },
     {
-      "path": "assets/index-DobyT_6c.css",
-      "sha256": "835c9e05b635f3d9949812f872cf3a830d7beacf08c78acbd6bea00ac35205ac"
+      "path": "assets/index-CNjnSiKX.css",
+      "sha256": "f521058a1230a75535fff729e5c9daf3e2f7eb2ebd8de85fad9a8328bf352fc3"
     },
     {
-      "path": "assets/index-VPS75fGd.js",
-      "sha256": "29965dad91bdcbb88f906e58bb1fad0c1deba65a672241fef5ed699d57034585"
+      "path": "assets/index-CYw-QwHo.js",
+      "sha256": "10ef444830bdb279e857beba197ec81291e6119146741cdff8f863af01cfc95a"
     },
     {
       "path": "index.html",
-      "sha256": "d76e0a5e1b386e4b7e0dfcefb109958b47bd185356dff5c6c928c2dcb3eab10c"
+      "sha256": "903c9a847a70607247576faafbea3199fa2a126e84c4038f6db188baeece169d"
     }
   ],
-  "notes": "Notatki z formatowaniem: pogrubienie, kursywa, nagłówek, listy, zakreślacz i zdjęcia (rozmiar S/M/L/100%, wyrównanie, przesuwanie).\nNotatkę można dodać od razu przy nowym zadaniu i przy nowym wpisie w kalendarzu (np. filmie)."
+  "notes": "Pole notatki widać od razu (bez przycisku „Dodaj notatkę”).\nNotatkę powiększysz, ciągnąc pasek pod nią w dół; listę zadań poszerzysz, ciągnąc jej lewą krawędź. Po dodaniu zadania wszystko wraca do normalnego rozmiaru (dwuklik też przywraca)."
 }

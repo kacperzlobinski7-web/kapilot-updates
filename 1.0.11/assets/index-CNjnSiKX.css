@@ -444,6 +444,10 @@
     bottom: 3px;
   }
 
+  .-left-\[3px\] {
+    left: -3px;
+  }
+
   .left-0 {
     left: 0;
   }
@@ -470,6 +474,10 @@
 
   .z-20 {
     z-index: 20;
+  }
+
+  .z-30 {
+    z-index: 30;
   }
 
   .z-50 {
@@ -903,6 +911,10 @@
     width: calc(var(--spacing) * 24);
   }
 
+  .w-\[2px\] {
+    width: 2px;
+  }
+
   .w-\[5px\] {
     width: 5px;
   }
@@ -1172,6 +1184,10 @@
     transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
   }
 
+  .cursor-col-resize {
+    cursor: col-resize;
+  }
+
   .cursor-default {
     cursor: default;
   }
@@ -1184,8 +1200,16 @@
     cursor: pointer;
   }
 
+  .cursor-row-resize {
+    cursor: row-resize;
+  }
+
   .cursor-text {
     cursor: text;
+  }
+
+  .resize {
+    resize: both;
   }
 
   .resize-none {
@@ -2880,6 +2904,10 @@
 
     :is(:where(.group):hover .group-hover\:opacity-100), :is(:where(.group\/note):hover .group-hover\/note\:opacity-100) {
       opacity: 1;
+    }
+
+    :is(:where(.group\/rs):hover .group-hover\/rs\:bg-accent) {
+      background-color: var(--accent);
     }
   }
 

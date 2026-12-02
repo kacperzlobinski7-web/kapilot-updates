@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-D1YXZAs2.js","./DayStrip-BpqhUtME.js","./StatsView-CXf1yUAc.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-BopwuycJ.js","./DayStrip-C1qMz5X9.js","./StatsView-D9G9KHJX.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -12520,7 +12520,7 @@ function createWebBackend() {
 	engine.boot();
 	const upd = {
 		phase: "disabled",
-		rendererVersion: "1.0.10",
+		rendererVersion: "1.0.11",
 		shellVersion: "web",
 		message: "Wersja przeglądarkowa — aktualizacje przez przeładowanie (HMR w trybie dev)"
 	};
@@ -12719,7 +12719,7 @@ function useBootstrap() {
 				if (snap.drafts) patch.drafts = snap.drafts;
 			}
 			useApp.setState(patch);
-			api.ui.ready("1.0.10");
+			api.ui.ready("1.0.11");
 			if (api.kind === "electron" && !data.local.updateFeedUrl) api.dispatch({
 				type: "local/set",
 				patch: { updateFeedUrl: DEFAULT_UPDATE_FEED }
@@ -12880,28 +12880,28 @@ var FEATURES = [
 		icon: "timer",
 		label: "navToday",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-D1YXZAs2.js"), __vite__mapDeps([0,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-BopwuycJ.js"), __vite__mapDeps([0,1]), import.meta.url))
 	},
 	{
 		id: "stats",
 		icon: "chart",
 		label: "navStats",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-CXf1yUAc.js"), __vite__mapDeps([2,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-D9G9KHJX.js"), __vite__mapDeps([2,1]), import.meta.url))
 	},
 	{
 		id: "calendar",
 		icon: "calendar",
 		label: "navCalendar",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-BCHOfRsk.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-D5iVaA-O.js"), [], import.meta.url))
 	},
 	{
 		id: "settings",
 		icon: "gear",
 		label: "navSettings",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-BdOhDuWL.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-huVz_HUm.js"), [], import.meta.url))
 	}
 ];
 // src/renderer/src/lib/activity.ts
@@ -13610,6 +13610,7 @@ var S = defineStrings({
 	markUndone: "Oznacz jako niegotowe",
 	done: "Gotowe",
 	filmSuggested: "Sugerowane",
+	resizePanel: "Przeciągnij, aby poszerzyć (dwuklik — normalna szerokość)",
 	filmAccept: "Dodaj",
 	filmAcceptAll: "Dodaj wszystkie",
 	filmDismiss: "Pomiń",
@@ -13671,6 +13672,7 @@ var S = defineStrings({
 	markUndone: "Mark as not done",
 	done: "Done",
 	filmSuggested: "Suggested",
+	resizePanel: "Drag to widen (double-click — normal width)",
 	filmAccept: "Add",
 	filmAcceptAll: "Add all",
 	filmDismiss: "Skip",
@@ -14205,6 +14207,7 @@ var R = defineStrings({
 	up: "Przesuń wyżej",
 	down: "Przesuń niżej",
 	remove: "Usuń zdjęcie",
+	resize: "Przeciągnij, aby powiększyć (dwuklik — normalny rozmiar)",
 	note: "Notatka",
 	addNote: "Dodaj notatkę",
 	notePlaceholder: "Notatka… pogrubienie Ctrl+B, zdjęcie wklejasz Ctrl+V"
@@ -14233,10 +14236,30 @@ var R = defineStrings({
 	up: "Move up",
 	down: "Move down",
 	remove: "Remove picture",
+	resize: "Drag to resize (double-click — normal size)",
 	note: "Note",
 	addNote: "Add a note",
 	notePlaceholder: "Note… bold with Ctrl+B, paste a picture with Ctrl+V"
 });
+// src/renderer/src/lib/drag.ts
+function startDrag(e, onMove, onEnd) {
+	e.preventDefault();
+	const x0 = e.clientX;
+	const y0 = e.clientY;
+	const prevCursor = document.body.style.cursor;
+	document.body.style.cursor = getComputedStyle(e.currentTarget).cursor;
+	document.body.style.userSelect = "none";
+	const move = (ev) => onMove(ev.clientX - x0, ev.clientY - y0);
+	const up = () => {
+		removeEventListener("pointermove", move);
+		removeEventListener("pointerup", up);
+		document.body.style.cursor = prevCursor;
+		document.body.style.userSelect = "";
+		onEnd?.();
+	};
+	addEventListener("pointermove", move);
+	addEventListener("pointerup", up);
+}
 // src/renderer/src/components/RichNote.tsx
 function Tool({ label, active, onClick, children }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -14337,6 +14360,8 @@ function RichEditor({ value, onChange, placeholder, minHeight = 90, autoFocus, o
 	const [active, setActive] = (0, import_react.useState)({});
 	const [img, setImg] = (0, import_react.useState)(null);
 	const [empty, setEmpty] = (0, import_react.useState)(true);
+	/** user-chosen height (drag the handle under the editor); null = automatic */
+	const [height, setHeight] = (0, import_react.useState)(null);
 	(0, import_react.useEffect)(() => {
 		const el = ref.current;
 		if (!el || value === emitted.current) return;
@@ -14344,6 +14369,7 @@ function RichEditor({ value, onChange, placeholder, minHeight = 90, autoFocus, o
 		normalizeLines(el);
 		emitted.current = value;
 		setEmpty(isEmptyHtml(value));
+		if (!value) setHeight(null);
 	}, [value]);
 	(0, import_react.useEffect)(() => {
 		if (autoFocus) ref.current?.focus();
@@ -14630,8 +14656,8 @@ function RichEditor({ value, onChange, placeholder, minHeight = 90, autoFocus, o
 					role: "textbox",
 					"aria-multiline": true,
 					"aria-label": placeholder,
-					className: "kp-rich kp-rich-editor max-h-[40vh] overflow-y-auto px-3 py-2.5 !outline-none",
-					style: { minHeight },
+					className: cx("kp-rich kp-rich-editor overflow-y-auto px-3 py-2.5 !outline-none", height === null && "max-h-[40vh]"),
+					style: height === null ? { minHeight } : { height },
 					onInput: emit,
 					onFocus: () => {
 						if (ref.current && !ref.current.childNodes.length) normalizeLines(ref.current);
@@ -14671,6 +14697,20 @@ function RichEditor({ value, onChange, placeholder, minHeight = 90, autoFocus, o
 						} else setTimeout(emit, 0);
 					}
 				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				role: "separator",
+				"aria-orientation": "horizontal",
+				"aria-label": t("resize"),
+				title: t("resize"),
+				"data-testid": "editor-resize",
+				onPointerDown: (e) => {
+					const start = ref.current?.offsetHeight ?? minHeight;
+					startDrag(e, (_dx, dy) => setHeight(Math.round(Math.min(window.innerHeight * .8, Math.max(minHeight, start + dy)))));
+				},
+				onDoubleClick: () => setHeight(null),
+				className: "group/rs flex h-3 cursor-row-resize items-center justify-center border-t hairline",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-[3px] w-8 rounded-full bg-fill transition-colors group-hover/rs:bg-accent" })
 			})
 		]
 	});
@@ -15215,7 +15255,7 @@ var EMPTY = {
 	note: "",
 	noteOpen: false
 };
-function TaskComposer({ inputRef }) {
+function TaskComposer({ inputRef, onAdded }) {
 	const t = useT(S);
 	const c = useT(core);
 	const r = useT(R);
@@ -15228,7 +15268,7 @@ function TaskComposer({ inputRef }) {
 		...draft
 	};
 	const title = d.title.trim();
-	const open = focused || d.title !== "" || d.due !== "" || d.touched || !!d.noteOpen;
+	const open = focused || d.title !== "" || d.due !== "" || d.touched || !isEmptyHtml(d.note);
 	const suggested = suggestTarget(d.title);
 	const detected = !d.touched && suggested !== void 0 && suggested === d.target;
 	const submit = () => {
@@ -15246,6 +15286,7 @@ function TaskComposer({ inputRef }) {
 			notes: html ? joinNotes("", [makeNote(profile, html, htmlToText(html))]) : void 0
 		});
 		clearDraft();
+		onAdded?.();
 		inputRef.current?.focus();
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
@@ -15310,7 +15351,7 @@ function TaskComposer({ inputRef }) {
 								priority
 							}))
 						}),
-						d.noteOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RichEditor, {
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RichEditor, {
 							value: d.note ?? "",
 							onChange: (note) => setDraft((p) => ({
 								...EMPTY,
@@ -15318,22 +15359,9 @@ function TaskComposer({ inputRef }) {
 								note
 							})),
 							placeholder: r("notePlaceholder"),
-							minHeight: 60,
+							minHeight: 56,
 							onSubmit: submit,
 							testid: "composer-note"
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							"data-testid": "composer-add-note",
-							onClick: () => setDraft((p) => ({
-								...EMPTY,
-								...p,
-								noteOpen: true
-							})),
-							className: "flex h-7 items-center gap-1.5 rounded-[8px] px-2 text-[12px] font-medium text-accent transition-colors hover:bg-fill-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
-								name: "doc",
-								size: 13
-							}), r("addNote")]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-1.5",
@@ -15956,6 +15984,9 @@ function TaskSidebar() {
 	const dragRef = (0, import_react.useRef)(null);
 	const dropRef = (0, import_react.useRef)(null);
 	const inputRef = (0, import_react.useRef)(null);
+	const asideRef = (0, import_react.useRef)(null);
+	/** user-chosen width while writing (drag the left edge); null = normal width */
+	const [width, setWidth] = (0, import_react.useState)(null);
 	const scrollRef = (0, import_react.useRef)(null);
 	const { active, done, doneIds, allIds } = (0, import_react.useMemo)(() => {
 		const a = tasks.filter((x) => !isDone(x));
@@ -16132,9 +16163,25 @@ function TaskSidebar() {
 		body: t("allDoneBody")
 	}) : null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
+		ref: asideRef,
 		"aria-label": c("tasksTitle"),
-		className: "flex h-full w-[320px] shrink-0 flex-col border-l hairline bg-sidebar backdrop-blur-2xl xl:w-[348px]",
+		style: width ? { width } : void 0,
+		className: cx("relative flex h-full shrink-0 flex-col border-l hairline bg-sidebar backdrop-blur-2xl", !width && "w-[320px] xl:w-[348px]"),
 		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				role: "separator",
+				"aria-orientation": "vertical",
+				"aria-label": t("resizePanel"),
+				title: t("resizePanel"),
+				"data-testid": "sidebar-resize",
+				onPointerDown: (e) => {
+					const start = asideRef.current?.offsetWidth ?? 340;
+					startDrag(e, (dx) => setWidth(Math.round(Math.min(Math.max(300, window.innerWidth - 232 - 380), Math.max(300, start - dx)))));
+				},
+				onDoubleClick: () => setWidth(null),
+				className: "group/rs absolute top-0 bottom-0 -left-[3px] z-30 w-[7px] cursor-col-resize",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mx-auto block h-full w-[2px] bg-transparent transition-colors group-hover/rs:bg-accent" })
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 				className: "drag flex h-[52px] shrink-0 items-center gap-2 pr-3 pl-4 [html.win_&]:pr-[140px]",
 				children: [
@@ -16180,7 +16227,10 @@ function TaskSidebar() {
 							label: t("filterDone")
 						}
 					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TaskComposer, { inputRef })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TaskComposer, {
+					inputRef,
+					onAdded: () => setWidth(null)
+				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				ref: scrollRef,
@@ -16877,7 +16927,7 @@ function Sidebar() {
 				className: "flex items-center justify-between px-3 pt-1 pb-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 					className: "text-[10.5px] text-label-3",
-					children: ["v", update?.rendererVersion ?? "1.0.10"]
+					children: ["v", update?.rendererVersion ?? "1.0.11"]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
 					icon: THEME_ICON[theme],
 					label: `Motyw: ${theme}`,
