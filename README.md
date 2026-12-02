@@ -2,6 +2,6 @@
 
 Kanał aktualizacji interfejsu aplikacji Kapilot. Aplikacja sama pobiera stąd nowe wersje.
 
-Aktualna wersja: **1.0.5**
+Aktualna wersja: **1.0.7**
 
-Automatyczne aktualizacje: od teraz nowe wersje pojawiają się same (kanał GitHub).
+Filmy z kalendarza jako grupy w zadaniach: sugerowane kroki (replayki, pocięcie, montaż, miniaturki…) — dodaj albo pomiń. Gdy wszystko zrobione, film trafia do „Gotowe”.

@@ -1,39 +1,39 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.7",
   "minShell": "1.0.4",
   "files": [
     {
-      "path": "assets/CalendarView-CE6alPZB.js",
-      "sha256": "4204b2e26544f6038db97ef59e769ae7917e1fe7d8310e249bcc7e82137efe88"
+      "path": "assets/CalendarView-jKAmA__a.js",
+      "sha256": "83f0136d9e65971e919b47a7ea4838a2b3b47f65a90998a34ce13388c93d7071"
     },
     {
-      "path": "assets/DayStrip-CM5dwnQP.js",
-      "sha256": "99675f4a19d5d5276f8773b698566e43f1f4756de1cc3b76a7de45ec8bce2e4c"
+      "path": "assets/DayStrip-B0gN4pyV.js",
+      "sha256": "70ab8d795ec32e440e36f3f5c0cabd0bc64f04c928796a298bb7d48b4a44c18c"
     },
     {
-      "path": "assets/SettingsView-D3cHcvBd.js",
-      "sha256": "44f4bf5c3fc351d1a241379809a8dc792616a298086b441fbff226a1a76e51e6"
+      "path": "assets/SettingsView-BmvpaY_e.js",
+      "sha256": "2541702599699414d5b61338ea7c654569c5e77234a153b89df789fa1a09e0a4"
     },
     {
-      "path": "assets/StatsView-DRreklJi.js",
-      "sha256": "a92e4b20b2a44145b039c34bde222d5985abff07cdfcbc90a46d162d4a7f48b8"
+      "path": "assets/StatsView-DV2L9Tlt.js",
+      "sha256": "13ccd6adfbb811694704f562e9493370b90dfc202346c68a0a37e5b1de070790"
     },
     {
-      "path": "assets/TodayView-DYFNxn-U.js",
-      "sha256": "3a929d1a0aab78c5563fa5bf57fbc70b9f64e32903f7a2bfe8e17304fc6c2e97"
+      "path": "assets/TodayView-veKScaV4.js",
+      "sha256": "cf5dc9b43c5575818d9772ea749f6cbcd60b3b20274410b9e3df4aa44256f270"
     },
     {
-      "path": "assets/index-BvPrbP-Y.js",
-      "sha256": "6f10f46a5f46af9ffc561bd3c63b1bce4d03b5170913d0597e12713e1b5f1082"
+      "path": "assets/index-BYJu0Fq-.js",
+      "sha256": "07ab33683e05d2c2b29b642b2a51e11210ebed0e68566a49137e0ae5efeafa80"
     },
     {
-      "path": "assets/index-CQZjRJpI.css",
-      "sha256": "3e6b3f04a27ea21fcdd2ce05388ccb3b72e538dce73e63e63a35eaea560c33f4"
+      "path": "assets/index-DBlAa0pg.css",
+      "sha256": "c9d26f6169e39e47ebcc481bc84a4b451e73100f7eaeb9f7fd8143a6328c6f9e"
     },
     {
       "path": "index.html",
-      "sha256": "74847903883d173727c34eea4679e5bb3a4163dfacb80c0ef22b33f6fbcdaf56"
+      "sha256": "1e8185683dd56b81df7307909e5d7cbd8b74457eade80bdfa0cfd20c31c5d2a0"
     }
   ],
-  "notes": "Automatyczne aktualizacje: od teraz nowe wersje pojawiają się same (kanał GitHub)."
+  "notes": "Filmy z kalendarza jako grupy w zadaniach: sugerowane kroki (replayki, pocięcie, montaż, miniaturki…) — dodaj albo pomiń. Gdy wszystko zrobione, film trafia do „Gotowe”."
 }

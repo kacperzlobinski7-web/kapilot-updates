@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-DYFNxn-U.js","./DayStrip-CM5dwnQP.js","./StatsView-DRreklJi.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-CvWDxtKr.js","./DayStrip-DF94hT5U.js","./StatsView-D5fMKJ1L.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -12520,7 +12520,7 @@ function createWebBackend() {
 	engine.boot();
 	const upd = {
 		phase: "disabled",
-		rendererVersion: "1.0.5",
+		rendererVersion: "1.0.7",
 		shellVersion: "web",
 		message: "Wersja przeglądarkowa — aktualizacje przez przeładowanie (HMR w trybie dev)"
 	};
@@ -12682,9 +12682,10 @@ function useTasks() {
 }
 var useRole = () => useApp((s) => PROFILES[s.profile].role);
 var useIsBoss = () => useRole() === "boss";
-// src/renderer/src/hooks/useBootstrap.ts
-/** Public GitHub repository the app polls for new UI versions (manifest.json + <version>/ files). */
+// src/shared/updateChannel.ts
+/** Public GitHub repository every install polls for new UI versions (manifest.json + <version>/ files). */
 var DEFAULT_UPDATE_FEED = "https://raw.githubusercontent.com/kacperzlobinski7-web/kapilot-updates/main";
+// src/renderer/src/hooks/useBootstrap.ts
 function useBootstrap() {
 	(0, import_react.useEffect)(() => {
 		let disposed = false;
@@ -12718,7 +12719,7 @@ function useBootstrap() {
 				if (snap.drafts) patch.drafts = snap.drafts;
 			}
 			useApp.setState(patch);
-			api.ui.ready("1.0.5");
+			api.ui.ready("1.0.7");
 			if (api.kind === "electron" && !data.local.updateFeedUrl) api.dispatch({
 				type: "local/set",
 				patch: { updateFeedUrl: DEFAULT_UPDATE_FEED }
@@ -12879,28 +12880,28 @@ var FEATURES = [
 		icon: "timer",
 		label: "navToday",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-DYFNxn-U.js"), __vite__mapDeps([0,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-CvWDxtKr.js"), __vite__mapDeps([0,1]), import.meta.url))
 	},
 	{
 		id: "stats",
 		icon: "chart",
 		label: "navStats",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-DRreklJi.js"), __vite__mapDeps([2,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-D5fMKJ1L.js"), __vite__mapDeps([2,1]), import.meta.url))
 	},
 	{
 		id: "calendar",
 		icon: "calendar",
 		label: "navCalendar",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-CE6alPZB.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-CTOffZmJ.js"), [], import.meta.url))
 	},
 	{
 		id: "settings",
 		icon: "gear",
 		label: "navSettings",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-D3cHcvBd.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-CBQP4gHW.js"), [], import.meta.url))
 	}
 ];
 // src/renderer/src/lib/activity.ts
@@ -13589,6 +13590,15 @@ var S = defineStrings({
 	markDone: "Oznacz jako gotowe",
 	markUndone: "Oznacz jako niegotowe",
 	done: "Gotowe",
+	filmSuggested: "Sugerowane",
+	filmAccept: "Dodaj",
+	filmAcceptAll: "Dodaj wszystkie",
+	filmDismiss: "Pomiń",
+	filmAddPlaceholder: "Dodaj zadanie do tego filmu…",
+	filmProgress: "{done} z {total}",
+	filmNoTasks: "Wybierz, które kroki są potrzebne przy tym filmie",
+	filmDoneGroups: "Gotowe filmy",
+	filmHint: "Film z kalendarza",
 	justNow: "przed chwilą",
 	emptyTitle: "Brak zadań",
 	emptyBody: "Dodaj pierwsze zadanie powyżej. Liczba w tytule od razu ustawi cel.",
@@ -13633,6 +13643,15 @@ var S = defineStrings({
 	markDone: "Mark as done",
 	markUndone: "Mark as not done",
 	done: "Done",
+	filmSuggested: "Suggested",
+	filmAccept: "Add",
+	filmAcceptAll: "Add all",
+	filmDismiss: "Skip",
+	filmAddPlaceholder: "Add a task to this video…",
+	filmProgress: "{done} of {total}",
+	filmNoTasks: "Pick the steps this video needs",
+	filmDoneGroups: "Finished videos",
+	filmHint: "Video from the calendar",
 	justNow: "just now",
 	emptyTitle: "No tasks",
 	emptyBody: "Add your first task above. A number in the title sets the target right away.",
@@ -14599,12 +14618,316 @@ function TaskEditSheet({ task, draft, setDraft, onClose, onMove, canUp, canDown 
 		})
 	});
 }
+// src/renderer/src/features/tasks/filmGroups.ts
+var FILM_STEPS = [
+	{
+		key: "replayki",
+		title: "Zrobienie replayek"
+	},
+	{
+		key: "pociecie",
+		title: "Pocięcie"
+	},
+	{
+		key: "pliki",
+		title: "Zebranie plików"
+	},
+	{
+		key: "rozlozenie",
+		title: "Rozłożenie replayek"
+	},
+	{
+		key: "liczniki",
+		title: "Dodanie liczników"
+	},
+	{
+		key: "muzyka",
+		title: "Dodanie muzyki"
+	},
+	{
+		key: "wstep",
+		title: "Zrobienie wstępu"
+	},
+	{
+		key: "montaz",
+		title: "Montaż"
+	},
+	{
+		key: "miniaturki",
+		title: "Miniaturki"
+	}
+];
+var filmTaskId = (eventId, step) => `film:${eventId}:${step}`;
+function parseFilmTaskId(id) {
+	const m = /^film:(.+):([^:]+)$/.exec(id);
+	return m ? {
+		eventId: m[1],
+		step: m[2]
+	} : null;
+}
+var stepIndex = (step) => {
+	const i = FILM_STEPS.findIndex((s) => s.key === step);
+	return i < 0 ? FILM_STEPS.length : i;
+};
+/** Groups for every upcoming video (and for older ones that already have tasks). */
+function useFilmGroups(now) {
+	const events = useApp((s) => s.data?.events);
+	const rawTasks = useApp((s) => s.data?.tasks);
+	const today = dateKey(now);
+	return (0, import_react.useMemo)(() => {
+		const groups = [];
+		const groupedIds = /* @__PURE__ */ new Set();
+		if (!events || !rawTasks) return {
+			groups,
+			groupedIds
+		};
+		const byEvent = /* @__PURE__ */ new Map();
+		for (const t of Object.values(rawTasks)) {
+			const p = parseFilmTaskId(t.id);
+			if (!p) continue;
+			const list = byEvent.get(p.eventId) ?? [];
+			list.push(t);
+			byEvent.set(p.eventId, list);
+		}
+		for (const ev of Object.values(events)) {
+			if (ev.deleted || ev.category !== "publication") continue;
+			const records = byEvent.get(ev.id) ?? [];
+			const live = records.filter((t) => !t.deleted);
+			const known = new Set(records.map((t) => parseFilmTaskId(t.id).step));
+			const suggestions = ev.date >= today ? FILM_STEPS.filter((s) => !known.has(s.key)).map((s) => ({
+				key: s.key,
+				title: s.title
+			})) : [];
+			if (!live.length && !suggestions.length) continue;
+			live.sort((a, b) => stepIndex(parseFilmTaskId(a.id).step) - stepIndex(parseFilmTaskId(b.id).step) || a.createdAt - b.createdAt);
+			for (const t of live) groupedIds.add(t.id);
+			const doneCount = live.filter(isDone).length;
+			groups.push({
+				event: ev,
+				tasks: live,
+				suggestions,
+				doneCount,
+				complete: live.length > 0 && doneCount === live.length && suggestions.length === 0
+			});
+		}
+		groups.sort((a, b) => a.event.date.localeCompare(b.event.date) || (a.event.time ?? "").localeCompare(b.event.time ?? ""));
+		return {
+			groups,
+			groupedIds
+		};
+	}, [
+		events,
+		rawTasks,
+		today
+	]);
+}
+function acceptStep(ev, key, title) {
+	useApp.getState().dispatch({
+		type: "task/add",
+		id: filmTaskId(ev.id, key),
+		title,
+		priority: "medium"
+	});
+}
+function skipStep(ev, key, title) {
+	const { dispatch } = useApp.getState();
+	const id = filmTaskId(ev.id, key);
+	dispatch({
+		type: "task/add",
+		id,
+		title,
+		priority: "low"
+	}).then(() => dispatch({
+		type: "task/delete",
+		id
+	}));
+}
+function addCustomStep(ev, title) {
+	const clean = title.trim();
+	if (!clean) return;
+	useApp.getState().dispatch({
+		type: "task/add",
+		id: filmTaskId(ev.id, `c${Date.now().toString(36)}`),
+		title: clean,
+		priority: "medium"
+	});
+}
+// src/renderer/src/features/tasks/FilmGroupCard.tsx
+var PURPLE = "var(--purple)";
+var FilmGroupCard = (0, import_react.memo)(function FilmGroupCard({ group, open, onToggle, renderTask }) {
+	const t = useT(S);
+	const locale = useLocale();
+	const [custom, setCustom] = (0, import_react.useState)("");
+	const { event: ev, tasks, suggestions, doneCount, complete } = group;
+	const date = parseKey(ev.date).toLocaleDateString(locale, {
+		weekday: "short",
+		day: "numeric",
+		month: "short"
+	});
+	const total = tasks.length;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
+		"data-film-group": ev.id,
+		className: "list-none",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: cx("overflow-hidden rounded-[13px] bg-[color-mix(in_srgb,var(--purple)_7%,var(--surface))] shadow-[0_0_0_0.5px_color-mix(in_srgb,var(--purple)_28%,var(--separator)),0_1px_2px_rgba(0,0,0,0.04)]", complete && "opacity-75"),
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: onToggle,
+					"aria-expanded": open,
+					"data-testid": "film-group-header",
+					className: "flex w-full items-start gap-2.5 px-3 pt-2.5 pb-2 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--purple)_6%,transparent)]",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "mt-px flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[7px] text-white",
+							style: { background: PURPLE },
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+								name: complete ? "check" : "film",
+								size: 13,
+								strokeWidth: complete ? 2.6 : 1.8
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "min-w-0 flex-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: cx("block text-[13px] leading-[18px] font-semibold break-words", complete && "text-label-2 line-through decoration-[1px]"),
+								children: ev.title
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "tabular mt-0.5 block text-[11px] text-label-2",
+								children: [
+									date,
+									ev.time ? ` · ${ev.time}` : "",
+									ev.platform ? ` · ${ev.platform}` : "",
+									total > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [" · ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-medium",
+										style: { color: complete ? "var(--green)" : void 0 },
+										children: t("filmProgress", {
+											done: doneCount,
+											total
+										})
+									})] })
+								]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+							name: "chevronRight",
+							size: 12,
+							strokeWidth: 2.4,
+							className: cx("mt-1 shrink-0 text-label-3 spring transition-transform", open && "rotate-90")
+						})
+					]
+				}),
+				total > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProgressBar, {
+					value: doneCount / total,
+					color: complete ? "var(--green)" : PURPLE,
+					height: 3,
+					className: "mx-3 mb-2"
+				}),
+				open && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "animate-in px-2 pb-2",
+					children: [
+						total > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+							className: "m-0 flex list-none flex-col gap-1.5 p-0",
+							children: tasks.map((x) => renderTask(x.id))
+						}),
+						suggestions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: cx(total > 0 && "mt-2"),
+							"data-testid": "film-suggestions",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between px-1 pb-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[10.5px] font-semibold tracking-wide text-label-2 uppercase",
+									children: total === 0 ? t("filmNoTasks") : t("filmSuggested")
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									"data-testid": "film-accept-all",
+									onClick: () => suggestions.forEach((s) => acceptStep(ev, s.key, s.title)),
+									className: "rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold text-accent transition-colors hover:bg-fill-2",
+									children: t("filmAcceptAll")
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+								className: "m-0 flex list-none flex-col gap-1 p-0",
+								children: suggestions.map((s) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+									"data-testid": "film-suggestion",
+									className: "group/sug flex items-center gap-2 rounded-[9px] border border-dashed border-[color-mix(in_srgb,var(--purple)_35%,var(--separator))] py-1 pr-1 pl-2.5",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "min-w-0 flex-1 truncate text-[12.5px] text-label-2",
+											children: s.title
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											title: t("filmDismiss"),
+											"aria-label": `${t("filmDismiss")}: ${s.title}`,
+											"data-testid": "film-skip",
+											onClick: () => skipStep(ev, s.key, s.title),
+											className: "inline-flex h-6 w-6 items-center justify-center rounded-[7px] text-label-3 transition-colors hover:bg-fill hover:text-label",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+												name: "x",
+												size: 12
+											})
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											"aria-label": `${t("filmAccept")}: ${s.title}`,
+											"data-testid": "film-accept",
+											onClick: () => acceptStep(ev, s.key, s.title),
+											className: "inline-flex h-6 items-center gap-1 rounded-[7px] bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] px-2 text-[11.5px] font-semibold text-accent transition-[background,transform] hover:bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] active:scale-95",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+												name: "plus",
+												size: 11,
+												strokeWidth: 2.4
+											}), t("filmAccept")]
+										})
+									]
+								}, s.key))
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+							className: "mt-2 flex items-center gap-1.5 rounded-[9px] bg-fill-2 px-2.5",
+							onSubmit: (e) => {
+								e.preventDefault();
+								addCustomStep(ev, custom);
+								setCustom("");
+							},
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+								name: "plus",
+								size: 12,
+								className: "shrink-0 text-label-3"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								value: custom,
+								onChange: (e) => setCustom(e.target.value),
+								placeholder: t("filmAddPlaceholder"),
+								maxLength: 140,
+								className: "h-7 min-w-0 flex-1 bg-transparent text-[12px] !outline-none placeholder:text-label-3"
+							})]
+						})
+					]
+				})
+			]
+		})
+	});
+});
+/** Drag handlers for cards inside a group: no reordering, but they can be dropped onto the timer. */
+var groupDrag = {
+	onDragStart: (id, e) => {
+		if (e.target.closest("input,textarea")) {
+			e.preventDefault();
+			return;
+		}
+		e.dataTransfer.effectAllowed = "copy";
+		e.dataTransfer.setData(TASK_DRAG_TYPE, id);
+	},
+	onDragOver: () => {},
+	onDragEnd: () => {},
+	onMove: () => {}
+};
 // src/renderer/src/features/tasks/TaskSidebar.tsx
 var sameOrder = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 function TaskSidebar() {
 	const t = useT(S);
 	const c = useT(core);
-	const tasks = useTasks();
+	const allTasks = useTasks();
 	const allEntries = useEntries();
 	const trackedByTask = (0, import_react.useMemo)(() => {
 		const m = /* @__PURE__ */ new Map();
@@ -14614,6 +14937,12 @@ function TaskSidebar() {
 	const workingTaskId = useApp((s) => s.data?.local.activity?.taskId);
 	const dispatch = useApp((s) => s.dispatch);
 	const now = useNow(3e4);
+	const { groups, groupedIds } = useFilmGroups(now);
+	const tasks = (0, import_react.useMemo)(() => allTasks.filter((x) => !groupedIds.has(x.id)), [allTasks, groupedIds]);
+	const [groupsOpen, setGroupsOpen] = useDraft("tasks.groupsOpen", {});
+	const activeGroups = (0, import_react.useMemo)(() => groups.filter((g) => !g.complete), [groups]);
+	const doneGroups = (0, import_react.useMemo)(() => groups.filter((g) => g.complete), [groups]);
+	const defaultOpen = (g) => !g.complete && activeGroups.indexOf(g) < 2;
 	const [filter, setFilter] = useDraft("tasks.filter", "active");
 	const [edit, setEdit, clearEdit] = useDraft("tasks.edit", null);
 	const [doneOpen, setDoneOpen] = (0, import_react.useState)(null);
@@ -14737,8 +15066,8 @@ function TaskSidebar() {
 	});
 	const showActive = filter !== "done";
 	const doneExpanded = filter === "done" || (doneOpen ?? filter === "all");
-	const showDoneHeader = filter !== "done" && done.length > 0;
-	const editTask = edit ? tasks.find((x) => x.id === edit.id) : void 0;
+	const showDoneHeader = filter !== "done" && (done.length > 0 || doneGroups.length > 0);
+	const editTask = edit ? allTasks.find((x) => x.id === edit.id) : void 0;
 	const editGroup = editTask ? doneIds.has(editTask.id) ? done : active : [];
 	const editIdx = editTask ? editGroup.findIndex((x) => x.id === editTask.id) : -1;
 	const focusComposer = () => {
@@ -14758,7 +15087,33 @@ function TaskSidebar() {
 		onDragOver,
 		onDragEnd: endDrag
 	}, task.id);
-	const empty = tasks.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmptyState, {
+	const groupTask = (id) => {
+		const task = allTasks.find((x) => x.id === id);
+		return task ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TaskCard, {
+			task,
+			now,
+			tracked: trackedByTask.get(task.id) ?? 0,
+			working: workingTaskId === task.id,
+			dragging: false,
+			drop: null,
+			onEdit,
+			onMove: groupDrag.onMove,
+			onDragStart: groupDrag.onDragStart,
+			onDragOver: groupDrag.onDragOver,
+			onDragEnd: groupDrag.onDragEnd
+		}, task.id) : null;
+	};
+	const groupActiveTasks = activeGroups.reduce((n, g) => n + g.tasks.length - g.doneCount, 0);
+	const group = (g) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilmGroupCard, {
+		group: g,
+		open: groupsOpen[g.event.id] ?? defaultOpen(g),
+		onToggle: () => setGroupsOpen((o) => ({
+			...o,
+			[g.event.id]: !(o[g.event.id] ?? defaultOpen(g))
+		})),
+		renderTask: groupTask
+	}, g.event.id);
+	const empty = (filter === "done" ? doneGroups.length > 0 : groups.length > 0) ? null : tasks.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmptyState, {
 		icon: "list",
 		title: t("emptyTitle"),
 		body: t("emptyBody")
@@ -14786,7 +15141,7 @@ function TaskSidebar() {
 						"aria-label": t("activeCount", { n: active.length }),
 						title: t("activeCount", { n: active.length }),
 						className: "tabular flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-fill px-1.5 text-[11px] font-semibold text-label-2",
-						children: active.length
+						children: active.length + groupActiveTasks
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1" }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
@@ -14835,6 +15190,7 @@ function TaskSidebar() {
 					},
 					onDrop: onListDrop,
 					children: [
+						showActive && activeGroups.map(group),
 						showActive && active.map(card),
 						showDoneHeader && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
 							className: cx(active.length > 0 && "mt-1.5"),
@@ -14853,12 +15209,13 @@ function TaskSidebar() {
 									t("done"),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "tabular font-medium text-label-3",
-										children: done.length
+										children: done.length + doneGroups.length
 									})
 								]
 							})
 						}, "__done"),
-						doneExpanded && done.map(card)
+						doneExpanded && done.map(card),
+						doneExpanded && doneGroups.map(group)
 					]
 				})]
 			}),
@@ -15245,7 +15602,7 @@ function Sidebar() {
 				className: "flex items-center justify-between px-3 pt-1 pb-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 					className: "text-[10.5px] text-label-3",
-					children: ["v", update?.rendererVersion ?? "1.0.5"]
+					children: ["v", update?.rendererVersion ?? "1.0.7"]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
 					icon: THEME_ICON[theme],
 					label: `Motyw: ${theme}`,

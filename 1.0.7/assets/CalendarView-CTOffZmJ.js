@@ -1,4 +1,4 @@
-import { D as TextArea, E as Tag, F as defineStrings, I as useLocale, J as addDays, K as useTasks, L as useT, M as require_jsx_runtime, N as cx, O as TextField, P as core, R as useNow, S as PriorityDot, T as Sheet, U as useApp, X as dateKey, Y as combine, _ as EmptyState, dt as require_react, ft as __toESM, g as Card, h as Button, j as Icon, k as Avatar, nt as parseKey, ot as weekDays, rt as sameMonth, tt as monthGrid, v as Field, w as Segmented, x as Page, y as IconButton, z as useDraft } from "./index-BvPrbP-Y.js";
+import { D as TextArea, E as Tag, F as defineStrings, I as useLocale, J as addDays, K as useTasks, L as useT, M as require_jsx_runtime, N as cx, O as TextField, P as core, R as useNow, S as PriorityDot, T as Sheet, U as useApp, X as dateKey, Y as combine, _ as EmptyState, dt as require_react, ft as __toESM, g as Card, h as Button, j as Icon, k as Avatar, nt as parseKey, ot as weekDays, rt as sameMonth, tt as monthGrid, v as Field, w as Segmented, x as Page, y as IconButton, z as useDraft } from "./index-4E90TP6B.js";
 // src/renderer/src/features/calendar/links.ts
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var RE = /^\[(scenariusz|pliki)\]\s*(.*)$/i;
@@ -1222,7 +1222,7 @@ function CalendarView() {
 	const tasksByDay = (0, import_react.useMemo)(() => {
 		const map = /* @__PURE__ */ new Map();
 		for (const x of tasks) {
-			if (!x.dueDate) continue;
+			if (!x.dueDate || x.id.startsWith("film:")) continue;
 			const list = map.get(x.dueDate);
 			if (list) list.push(x);
 			else map.set(x.dueDate, [x]);
