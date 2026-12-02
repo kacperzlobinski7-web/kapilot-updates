@@ -2,7 +2,7 @@
 
 Kanał aktualizacji interfejsu aplikacji Kapilot. Aplikacja sama pobiera stąd nowe wersje.
 
-Aktualna wersja: **1.0.9**
+Aktualna wersja: **1.0.10**
 
-Zadanie odhaczone jako zrobione samo znika z pola „Nad czym pracujesz?”.
-Statystyki → Dzień: przy każdym zadaniu widać, ile czasu nad nim pracowałeś.
+Notatki z formatowaniem: pogrubienie, kursywa, nagłówek, listy, zakreślacz i zdjęcia (rozmiar S/M/L/100%, wyrównanie, przesuwanie).
+Notatkę można dodać od razu przy nowym zadaniu i przy nowym wpisie w kalendarzu (np. filmie).

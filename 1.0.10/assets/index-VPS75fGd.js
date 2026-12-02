@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-s1-1pXXa.js","./DayStrip-ZOMpJBx5.js","./StatsView-k_WeZ-5_.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-D1YXZAs2.js","./DayStrip-BpqhUtME.js","./StatsView-CXf1yUAc.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -12520,7 +12520,7 @@ function createWebBackend() {
 	engine.boot();
 	const upd = {
 		phase: "disabled",
-		rendererVersion: "1.0.9",
+		rendererVersion: "1.0.10",
 		shellVersion: "web",
 		message: "Wersja przeglądarkowa — aktualizacje przez przeładowanie (HMR w trybie dev)"
 	};
@@ -12719,7 +12719,7 @@ function useBootstrap() {
 				if (snap.drafts) patch.drafts = snap.drafts;
 			}
 			useApp.setState(patch);
-			api.ui.ready("1.0.9");
+			api.ui.ready("1.0.10");
 			if (api.kind === "electron" && !data.local.updateFeedUrl) api.dispatch({
 				type: "local/set",
 				patch: { updateFeedUrl: DEFAULT_UPDATE_FEED }
@@ -12880,28 +12880,28 @@ var FEATURES = [
 		icon: "timer",
 		label: "navToday",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-s1-1pXXa.js"), __vite__mapDeps([0,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-D1YXZAs2.js"), __vite__mapDeps([0,1]), import.meta.url))
 	},
 	{
 		id: "stats",
 		icon: "chart",
 		label: "navStats",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-k_WeZ-5_.js"), __vite__mapDeps([2,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-CXf1yUAc.js"), __vite__mapDeps([2,1]), import.meta.url))
 	},
 	{
 		id: "calendar",
 		icon: "calendar",
 		label: "navCalendar",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-ptfKRnHw.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-BCHOfRsk.js"), [], import.meta.url))
 	},
 	{
 		id: "settings",
 		icon: "gear",
 		label: "navSettings",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-B0kpt3qs.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-BdOhDuWL.js"), [], import.meta.url))
 	}
 ];
 // src/renderer/src/lib/activity.ts
@@ -14031,8 +14031,9 @@ function splitNotes(raw) {
 	let notes = [];
 	try {
 		const parsed = JSON.parse(s.slice(i + 19).trim() || "[]");
-		if (Array.isArray(parsed)) notes = parsed.filter((n) => !!n && typeof n === "object" && typeof n.id === "string" && typeof n.at === "number" && (n.by === "kapilot" || n.by === "jakub")).map((n) => ({
+		if (Array.isArray(parsed)) notes = parsed.filter((n) => !!n && typeof n === "object" && typeof n.id === "string" && typeof n.at === "number" && (n.by === "kapilot" || n.by === "jakub")).map(({ html, ...n }) => ({
 			...n,
+			...typeof html === "string" ? { html } : {},
 			text: typeof n.text === "string" ? n.text : "",
 			images: Array.isArray(n.images) ? n.images.filter((x) => typeof x === "string" && x.startsWith("data:image/")) : []
 		}));
@@ -14050,6 +14051,120 @@ function joinNotes(description, notes) {
 function newNoteId() {
 	return `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 }
+/** Builds a note from editor HTML (already sanitised by the caller). */
+function makeNote(by, html, text) {
+	return {
+		id: newNoteId(),
+		by,
+		at: Date.now(),
+		text,
+		images: [],
+		html
+	};
+}
+// src/renderer/src/lib/richText.ts
+var BLOCK = /* @__PURE__ */ new Set([
+	"P",
+	"DIV",
+	"BR",
+	"UL",
+	"OL",
+	"LI",
+	"H3",
+	"BLOCKQUOTE"
+]);
+var INLINE = /* @__PURE__ */ new Set([
+	"B",
+	"STRONG",
+	"I",
+	"EM",
+	"U",
+	"S",
+	"STRIKE",
+	"MARK"
+]);
+var IMG_SIZES = [
+	"s",
+	"m",
+	"l",
+	"f"
+];
+var IMG_ALIGNS = [
+	"left",
+	"center",
+	"right"
+];
+function clean(node, doc) {
+	if (node.nodeType === Node.TEXT_NODE) return [doc.createTextNode(node.textContent ?? "")];
+	if (node.nodeType !== Node.ELEMENT_NODE) return [];
+	const el = node;
+	const tag = el.tagName;
+	const kids = () => [...el.childNodes].flatMap((c) => clean(c, doc));
+	if (tag === "IMG") {
+		const src = el.getAttribute("src") ?? "";
+		if (!/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+/=]+$/i.test(src)) return [];
+		const img = doc.createElement("img");
+		img.setAttribute("src", src);
+		const size = el.getAttribute("data-size") ?? "m";
+		const align = el.getAttribute("data-align") ?? "left";
+		img.setAttribute("data-size", IMG_SIZES.includes(size) ? size : "m");
+		img.setAttribute("data-align", IMG_ALIGNS.includes(align) ? align : "left");
+		return [img];
+	}
+	if (tag === "A") {
+		const href = el.getAttribute("href") ?? "";
+		if (!/^https?:\/\//i.test(href)) return kids();
+		const a = doc.createElement("a");
+		a.setAttribute("href", href);
+		a.setAttribute("target", "_blank");
+		a.setAttribute("rel", "noreferrer");
+		a.append(...kids());
+		return [a];
+	}
+	if (tag === "SPAN" || tag === "FONT") {
+		const bg = el.style?.backgroundColor;
+		if (bg && bg !== "transparent" && bg !== "inherit" && !/rgba\(0, 0, 0, 0\)/.test(bg)) {
+			const m = doc.createElement("mark");
+			m.append(...kids());
+			return [m];
+		}
+		return kids();
+	}
+	if (tag === "B" || tag === "STRONG" || tag === "I" || tag === "EM" || tag === "U" || tag === "S" || tag === "STRIKE" || tag === "MARK" || BLOCK.has(tag)) {
+		const out = doc.createElement(tag === "STRONG" ? "b" : tag === "EM" ? "i" : tag === "STRIKE" ? "s" : tag === "P" ? "div" : tag.toLowerCase());
+		out.append(...kids());
+		return [out];
+	}
+	if (INLINE.has(tag)) return kids();
+	if (tag === "H1" || tag === "H2" || tag === "H4") {
+		const h = doc.createElement("h3");
+		h.append(...kids());
+		return [h];
+	}
+	return kids();
+}
+function sanitizeHtml(html) {
+	const src = new DOMParser().parseFromString(`<body>${html}</body>`, "text/html");
+	for (const bad of src.querySelectorAll("script,style,iframe,object,embed,template,noscript")) bad.remove();
+	const out = document.implementation.createHTMLDocument("");
+	const root = out.createElement("div");
+	root.append(...[...src.body.childNodes].flatMap((n) => clean(n, out)));
+	return root.innerHTML;
+}
+function htmlToText(html) {
+	const doc = new DOMParser().parseFromString(`<body>${html}</body>`, "text/html");
+	for (const b of doc.querySelectorAll("div,li,h3,br,blockquote")) b.append(doc.createTextNode(" "));
+	return (doc.body.textContent ?? "").replace(/\s+/g, " ").trim();
+}
+function firstImage(html) {
+	return html ? /<img[^>]+src="(data:image\/[^"]+)"/.exec(html)?.[1] : void 0;
+}
+function isEmptyHtml(html) {
+	return !html || !htmlToText(html) && !/<img/i.test(html);
+}
+function escapeText(text) {
+	return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+}
 // src/renderer/src/features/tasks/image.ts
 async function imageToDataUrl(file, max = 1400, quality = .82) {
 	const bmp = await createImageBitmap(file);
@@ -14064,9 +14179,527 @@ async function imageToDataUrl(file, max = 1400, quality = .82) {
 	bmp.close?.();
 	return canvas.toDataURL("image/jpeg", quality);
 }
+// src/renderer/src/components/richStrings.ts
+var R = defineStrings({
+	bold: "Pogrubienie (Ctrl+B)",
+	italic: "Kursywa (Ctrl+I)",
+	underline: "Podkreślenie (Ctrl+U)",
+	heading: "Nagłówek",
+	highlight: "Zakreślacz",
+	bullets: "Lista",
+	numbers: "Lista numerowana",
+	picture: "Zdjęcie",
+	clear: "Wyczyść formatowanie",
+	clearShort: "Tx",
+	size_s: "Małe",
+	size_m: "Średnie",
+	size_l: "Duże",
+	size_f: "Na całą szerokość",
+	sizeShort_s: "S",
+	sizeShort_m: "M",
+	sizeShort_l: "L",
+	sizeShort_f: "100%",
+	align_left: "Do lewej",
+	align_center: "Na środek",
+	align_right: "Do prawej",
+	up: "Przesuń wyżej",
+	down: "Przesuń niżej",
+	remove: "Usuń zdjęcie",
+	note: "Notatka",
+	addNote: "Dodaj notatkę",
+	notePlaceholder: "Notatka… pogrubienie Ctrl+B, zdjęcie wklejasz Ctrl+V"
+}, {
+	bold: "Bold (Ctrl+B)",
+	italic: "Italic (Ctrl+I)",
+	underline: "Underline (Ctrl+U)",
+	heading: "Heading",
+	highlight: "Highlighter",
+	bullets: "Bulleted list",
+	numbers: "Numbered list",
+	picture: "Picture",
+	clear: "Clear formatting",
+	clearShort: "Tx",
+	size_s: "Small",
+	size_m: "Medium",
+	size_l: "Large",
+	size_f: "Full width",
+	sizeShort_s: "S",
+	sizeShort_m: "M",
+	sizeShort_l: "L",
+	sizeShort_f: "100%",
+	align_left: "Left",
+	align_center: "Center",
+	align_right: "Right",
+	up: "Move up",
+	down: "Move down",
+	remove: "Remove picture",
+	note: "Note",
+	addNote: "Add a note",
+	notePlaceholder: "Note… bold with Ctrl+B, paste a picture with Ctrl+V"
+});
+// src/renderer/src/components/RichNote.tsx
+function Tool({ label, active, onClick, children }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+		type: "button",
+		title: label,
+		"aria-label": label,
+		"aria-pressed": active,
+		onMouseDown: (e) => e.preventDefault(),
+		onClick,
+		className: cx("inline-flex h-7 min-w-7 items-center justify-center rounded-[7px] px-1.5 text-[13px] text-label-2 transition-colors hover:bg-fill hover:text-label", active && "bg-fill text-label"),
+		children
+	});
+}
+var BLOCK_TAGS = /* @__PURE__ */ new Set([
+	"DIV",
+	"P",
+	"UL",
+	"OL",
+	"H3",
+	"BLOCKQUOTE",
+	"IMG"
+]);
+/**
+* Keeps the editor as a flat list of lines: every top-level child is a block (div / list / heading)
+* and every picture is a block of its own. Lists and headings then act on one line, and pictures
+* move line by line. The caret is restored afterwards (text nodes are moved, never recreated).
+*/
+function normalizeLines(editor) {
+	const sel = document.getSelection();
+	const saved = sel && sel.rangeCount && editor.contains(sel.anchorNode) ? {
+		a: sel.anchorNode,
+		ao: sel.anchorOffset,
+		f: sel.focusNode,
+		fo: sel.focusOffset
+	} : null;
+	for (const block of [...editor.children]) {
+		if (block.tagName === "IMG" || !block.querySelector(":scope > img")) continue;
+		let line = document.createElement(block.tagName.toLowerCase());
+		const parts = [];
+		for (const child of [...block.childNodes]) if (child instanceof HTMLImageElement) {
+			if (line.childNodes.length) parts.push(line);
+			parts.push(child);
+			line = document.createElement(block.tagName.toLowerCase());
+		} else line.append(child);
+		if (line.childNodes.length) parts.push(line);
+		block.replaceWith(...parts);
+	}
+	let run = null;
+	for (const child of [...editor.childNodes]) {
+		if (child instanceof HTMLElement && BLOCK_TAGS.has(child.tagName)) {
+			run = null;
+			continue;
+		}
+		if (child instanceof HTMLBRElement && run) {
+			child.remove();
+			run = null;
+			continue;
+		}
+		if (!run) {
+			run = document.createElement("div");
+			editor.insertBefore(run, child);
+		}
+		run.append(child);
+	}
+	if (!editor.childNodes.length) editor.innerHTML = "<div><br></div>";
+	if (saved && sel && editor.contains(saved.a) && editor.contains(saved.f)) try {
+		sel.setBaseAndExtent(saved.a, saved.ao, saved.f, saved.fo);
+	} catch {}
+}
+/** Caret as a character offset from the start of the editor — survives DOM rewrites by execCommand. */
+function caretOffset(editor) {
+	const sel = document.getSelection();
+	if (!sel || !sel.rangeCount || !editor.contains(sel.focusNode)) return null;
+	const r = document.createRange();
+	r.selectNodeContents(editor);
+	r.setEnd(sel.focusNode, sel.focusOffset);
+	return r.toString().length;
+}
+function setCaretOffset(editor, offset) {
+	const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
+	let left = offset;
+	let node = walker.nextNode();
+	while (node) {
+		const len = node.textContent?.length ?? 0;
+		if (left <= len) {
+			document.getSelection()?.collapse(node, left);
+			return;
+		}
+		left -= len;
+		node = walker.nextNode();
+	}
+}
+function RichEditor({ value, onChange, placeholder, minHeight = 90, autoFocus, onSubmit, testid }) {
+	const t = useT(R);
+	const ref = (0, import_react.useRef)(null);
+	const emitted = (0, import_react.useRef)(null);
+	const file = (0, import_react.useRef)(null);
+	const [active, setActive] = (0, import_react.useState)({});
+	const [img, setImg] = (0, import_react.useState)(null);
+	const [empty, setEmpty] = (0, import_react.useState)(true);
+	(0, import_react.useEffect)(() => {
+		const el = ref.current;
+		if (!el || value === emitted.current) return;
+		el.innerHTML = value;
+		normalizeLines(el);
+		emitted.current = value;
+		setEmpty(isEmptyHtml(value));
+	}, [value]);
+	(0, import_react.useEffect)(() => {
+		if (autoFocus) ref.current?.focus();
+	}, [autoFocus]);
+	const emit = (0, import_react.useCallback)(() => {
+		const el = ref.current;
+		if (!el) return;
+		const raw = el.innerHTML;
+		const html = isEmptyHtml(raw) ? "" : raw;
+		emitted.current = html;
+		setEmpty(!html);
+		onChange(html);
+	}, [onChange]);
+	const refreshState = (0, import_react.useCallback)(() => {
+		const sel = document.getSelection();
+		if (!sel || !ref.current?.contains(sel.anchorNode)) return;
+		setActive({
+			bold: document.queryCommandState("bold"),
+			italic: document.queryCommandState("italic"),
+			underline: document.queryCommandState("underline"),
+			ul: document.queryCommandState("insertUnorderedList"),
+			ol: document.queryCommandState("insertOrderedList"),
+			h: /h3/i.test(String(document.queryCommandValue("formatBlock")))
+		});
+	}, []);
+	(0, import_react.useEffect)(() => {
+		document.addEventListener("selectionchange", refreshState);
+		return () => document.removeEventListener("selectionchange", refreshState);
+	}, [refreshState]);
+	const ensureCaret = () => {
+		const el = ref.current;
+		const sel = document.getSelection();
+		if (!sel || !el.contains(sel.anchorNode)) {
+			el.focus();
+			const r = document.createRange();
+			r.selectNodeContents(el);
+			r.collapse(false);
+			sel?.removeAllRanges();
+			sel?.addRange(r);
+		}
+	};
+	/** Runs a block command and puts the caret back where it was (Chromium jumps to the line start otherwise). */
+	const block = (fn) => {
+		const el = ref.current;
+		ensureCaret();
+		normalizeLines(el);
+		const collapsed = !!document.getSelection()?.isCollapsed;
+		const at = caretOffset(el);
+		fn();
+		if (collapsed && at !== null) setCaretOffset(el, at);
+		emit();
+		refreshState();
+	};
+	const run = (cmd) => block(() => document.execCommand(cmd));
+	const heading = () => block(() => document.execCommand("formatBlock", false, active.h ? "div" : "h3"));
+	const highlight = () => {
+		ensureCaret();
+		const sel = document.getSelection();
+		const inMark = sel?.anchorNode && (sel.anchorNode.parentElement?.closest("mark") || (sel.anchorNode.parentElement?.style.backgroundColor ?? ""));
+		document.execCommand("styleWithCSS", false, "true");
+		document.execCommand("hiliteColor", false, inMark ? "transparent" : "#ffe066");
+		document.execCommand("styleWithCSS", false, "false");
+		emit();
+	};
+	const clearFormat = () => {
+		ensureCaret();
+		document.execCommand("removeFormat");
+		document.execCommand("formatBlock", false, "div");
+		emit();
+	};
+	const insertImages = async (files) => {
+		const list = [...files].filter((f) => f.type.startsWith("image/"));
+		if (!list.length) return;
+		ensureCaret();
+		for (const f of list) {
+			const src = await imageToDataUrl(f);
+			document.execCommand("insertHTML", false, `<img src="${src}" data-size="m" data-align="left">`);
+		}
+		normalizeLines(ref.current);
+		emit();
+	};
+	const selectImg = (el) => {
+		ref.current?.querySelectorAll("img.kp-selected").forEach((x) => x.classList.remove("kp-selected"));
+		setImg(el);
+		el?.classList.add("kp-selected");
+	};
+	const imgSet = (attr, v) => {
+		if (img) {
+			img.setAttribute(attr, v);
+			emit();
+			selectImg(img);
+		}
+	};
+	const imgMove = (dir) => {
+		if (!img || !ref.current) return;
+		const editor = ref.current;
+		normalizeLines(editor);
+		const sib = dir < 0 ? img.previousElementSibling : img.nextElementSibling;
+		if (!sib) return;
+		if (dir < 0) editor.insertBefore(img, sib);
+		else editor.insertBefore(sib, img);
+		emit();
+		selectImg(img);
+		img.scrollIntoView({ block: "nearest" });
+	};
+	const imgDelete = () => {
+		img?.remove();
+		setImg(null);
+		emit();
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "relative min-w-0 max-w-full overflow-hidden rounded-[12px] bg-surface shadow-[inset_0_0_0_0.5px_var(--separator)]",
+		"data-testid": testid,
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center gap-0.5 border-b hairline px-1.5 py-1",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("bold"),
+						active: active.bold,
+						onClick: () => run("bold"),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: "B" })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("italic"),
+						active: active.italic,
+						onClick: () => run("italic"),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {
+							className: "font-serif",
+							children: "I"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("underline"),
+						active: active.underline,
+						onClick: () => run("underline"),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("u", { children: "U" })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("heading"),
+						active: active.h,
+						onClick: heading,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[12px] font-bold",
+							children: "H"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("highlight"),
+						onClick: highlight,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "rounded-[3px] px-1 text-[12px] font-semibold text-black",
+							style: { background: "#ffe066" },
+							children: "A"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mx-0.5 h-4 w-px bg-separator" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("bullets"),
+						active: active.ul,
+						onClick: () => run("insertUnorderedList"),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+							name: "list",
+							size: 15
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("numbers"),
+						active: active.ol,
+						onClick: () => run("insertOrderedList"),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[11.5px] font-semibold",
+							children: "1."
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mx-0.5 h-4 w-px bg-separator" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("picture"),
+						onClick: () => file.current?.click(),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "flex items-center gap-1 text-[12px]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+								name: "plus",
+								size: 12
+							}), t("picture")]
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("clear"),
+						onClick: clearFormat,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[12px] text-label-3",
+							children: t("clearShort")
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						ref: file,
+						type: "file",
+						accept: "image/*",
+						multiple: true,
+						className: "hidden",
+						onChange: (e) => {
+							const f = [...e.target.files ?? []];
+							e.target.value = "";
+							insertImages(f);
+						}
+					})
+				]
+			}),
+			img && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "animate-in flex flex-wrap items-center gap-0.5 border-b hairline bg-[color-mix(in_srgb,var(--accent)_6%,transparent)] px-1.5 py-1",
+				onMouseDown: (e) => e.preventDefault(),
+				"data-testid": "image-tools",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "px-1 text-[11px] font-medium text-label-2",
+						children: [t("picture"), ":"]
+					}),
+					[
+						"s",
+						"m",
+						"l",
+						"f"
+					].map((sz) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t(`size_${sz}`),
+						active: img.getAttribute("data-size") === sz,
+						onClick: () => imgSet("data-size", sz),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[11.5px] font-semibold",
+							children: t(`sizeShort_${sz}`)
+						})
+					}, sz)),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mx-0.5 h-4 w-px bg-separator" }),
+					[
+						"left",
+						"center",
+						"right"
+					].map((al) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t(`align_${al}`),
+						active: (img.getAttribute("data-align") ?? "left") === al,
+						onClick: () => imgSet("data-align", al),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[13px]",
+							children: al === "left" ? "⇤" : al === "center" ? "↔" : "⇥"
+						})
+					}, al)),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mx-0.5 h-4 w-px bg-separator" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("up"),
+						onClick: () => imgMove(-1),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[13px]",
+							children: "↑"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("down"),
+						onClick: () => imgMove(1),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[13px]",
+							children: "↓"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tool, {
+						label: t("remove"),
+						onClick: imgDelete,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+							name: "trash",
+							size: 13
+						})
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "relative",
+				children: [empty && placeholder && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"aria-hidden": true,
+					className: "pointer-events-none absolute top-2.5 right-3 left-3 truncate text-[13px] text-label-3",
+					children: placeholder
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					ref,
+					contentEditable: true,
+					suppressContentEditableWarning: true,
+					role: "textbox",
+					"aria-multiline": true,
+					"aria-label": placeholder,
+					className: "kp-rich kp-rich-editor max-h-[40vh] overflow-y-auto px-3 py-2.5 !outline-none",
+					style: { minHeight },
+					onInput: emit,
+					onFocus: () => {
+						if (ref.current && !ref.current.childNodes.length) normalizeLines(ref.current);
+					},
+					onBlur: emit,
+					onClick: (e) => selectImg(e.target instanceof HTMLImageElement ? e.target : null),
+					onKeyDown: (e) => {
+						if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && onSubmit) {
+							e.preventDefault();
+							emit();
+							onSubmit();
+						}
+						if ((e.key === "Delete" || e.key === "Backspace") && img) {
+							e.preventDefault();
+							imgDelete();
+						}
+					},
+					onPaste: (e) => {
+						const files = [...e.clipboardData.files];
+						if (files.some((f) => f.type.startsWith("image/"))) {
+							e.preventDefault();
+							insertImages(files);
+							return;
+						}
+						const html = e.clipboardData.getData("text/html");
+						if (html) {
+							e.preventDefault();
+							document.execCommand("insertHTML", false, sanitizeHtml(html));
+							emit();
+						}
+					},
+					onDrop: (e) => {
+						const files = [...e.dataTransfer.files];
+						if (files.length) {
+							e.preventDefault();
+							insertImages(files);
+						} else setTimeout(emit, 0);
+					}
+				})]
+			})
+		]
+	});
+}
+/** Read-only, sanitised rendering. Clicking a picture opens it large. */
+function RichView({ html, className }) {
+	const clean = (0, import_react.useMemo)(() => sanitizeHtml(html), [html]);
+	const [zoom, setZoom] = (0, import_react.useState)(null);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: cx("kp-rich", className),
+		dangerouslySetInnerHTML: { __html: clean },
+		onClick: (e) => {
+			if (e.target instanceof HTMLImageElement) {
+				e.stopPropagation();
+				setZoom(e.target.src);
+			}
+		}
+	}), zoom && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "animate-fade fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-8",
+		onClick: () => setZoom(null),
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+			src: zoom,
+			alt: "",
+			className: "max-h-full max-w-full rounded-[10px] shadow-2xl"
+		})
+	})] });
+}
 // src/renderer/src/features/tasks/TaskNotesSheet.tsx
 var NOTES_KEY = "tasks.notesOpen";
-var MAX_IMAGES = 6;
 function openTaskNotes(taskId) {
 	useApp.getState().setDraft(NOTES_KEY, taskId);
 }
@@ -14079,46 +14712,24 @@ function TaskNotesSheet() {
 	const profile = useApp((s) => s.profile);
 	const dispatch = useApp((s) => s.dispatch);
 	const [text, setText, clearText] = useDraft("tasks.noteText", "");
-	const [images, setImages] = (0, import_react.useState)([]);
 	const [zoom, setZoom] = (0, import_react.useState)(null);
-	const [busy, setBusy] = (0, import_react.useState)(false);
-	const file = (0, import_react.useRef)(null);
+	const r = useT(R);
 	const list = (0, import_react.useRef)(null);
 	const { description, notes } = splitNotes(task?.notes);
-	(0, import_react.useEffect)(() => {
-		setImages([]);
-	}, [taskId]);
 	(0, import_react.useEffect)(() => {
 		list.current?.scrollTo({ top: list.current.scrollHeight });
 	}, [notes.length, taskId]);
 	if (!taskId || !task || task.deleted) return null;
-	const addFiles = async (files) => {
-		setBusy(true);
-		try {
-			const out = [];
-			for (const f of files) if (f.type.startsWith("image/")) out.push(await imageToDataUrl(f));
-			setImages((prev) => [...prev, ...out].slice(0, MAX_IMAGES));
-		} finally {
-			setBusy(false);
-		}
-	};
 	const submit = () => {
-		if (!text.trim() && !images.length) return;
+		if (isEmptyHtml(text)) return;
+		const html = sanitizeHtml(text);
 		const current = splitNotes(useApp.getState().data?.tasks[task.id]?.notes);
-		const note = {
-			id: newNoteId(),
-			by: profile,
-			at: Date.now(),
-			text: text.trim(),
-			images
-		};
 		dispatch({
 			type: "task/update",
 			id: task.id,
-			patch: { notes: joinNotes(current.description, [...current.notes, note]) }
+			patch: { notes: joinNotes(current.description, [...current.notes, makeNote(profile, html, htmlToText(html))]) }
 		});
 		clearText();
-		setImages([]);
 	};
 	const remove = (id) => {
 		const current = splitNotes(useApp.getState().data?.tasks[task.id]?.notes);
@@ -14201,7 +14812,10 @@ function TaskNotesSheet() {
 											})
 										]
 									}),
-									n.text && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									n.html ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RichView, {
+										html: n.html,
+										className: "mt-0.5"
+									}) : n.text && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "mt-0.5 text-[13px] leading-snug break-words whitespace-pre-wrap",
 										children: n.text
 									}),
@@ -14224,86 +14838,25 @@ function TaskNotesSheet() {
 					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mt-3 rounded-[12px] bg-surface shadow-[inset_0_0_0_0.5px_var(--separator)]",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-							"data-testid": "note-input",
-							rows: 3,
-							value: text,
-							placeholder: t("threadPlaceholder"),
-							onChange: (e) => setText(e.target.value),
-							onPaste: (e) => {
-								const files = [...e.clipboardData.files].filter((f) => f.type.startsWith("image/"));
-								if (files.length) {
-									e.preventDefault();
-									addFiles(files);
-								}
-							},
-							onKeyDown: (e) => {
-								if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-									e.preventDefault();
-									submit();
-								}
-							},
-							className: "block w-full resize-none rounded-t-[12px] bg-transparent px-3 pt-2.5 text-[13px] !outline-none placeholder:text-label-3"
-						}),
-						images.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "flex flex-wrap gap-1.5 px-3 pb-1",
-							children: images.map((src, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "relative",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									src,
-									alt: "",
-									className: "h-14 w-14 rounded-[8px] object-cover shadow-[0_0_0_0.5px_var(--separator)]"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									"aria-label": c("delete"),
-									onClick: () => setImages((p) => p.filter((_, j) => j !== i)),
-									className: "absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-label text-window shadow",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
-										name: "x",
-										size: 10,
-										strokeWidth: 2.6
-									})
-								})]
-							}, i))
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 border-t hairline px-2 py-1.5",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									size: "sm",
-									variant: "plain",
-									icon: "plus",
-									disabled: busy || images.length >= MAX_IMAGES,
-									onClick: () => file.current?.click(),
-									children: t("threadImage")
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-									ref: file,
-									type: "file",
-									accept: "image/*",
-									multiple: true,
-									className: "hidden",
-									onChange: (e) => {
-										const f = [...e.target.files ?? []];
-										e.target.value = "";
-										addFiles(f);
-									}
-								}),
-								" ",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									size: "sm",
-									variant: "primary",
-									"data-testid": "note-add",
-									disabled: busy || !text.trim() && !images.length,
-									onClick: submit,
-									children: t("threadAdd")
-								})
-							]
+					className: "mt-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RichEditor, {
+						value: text,
+						onChange: setText,
+						placeholder: r("notePlaceholder"),
+						minHeight: 70,
+						onSubmit: submit,
+						testid: "note-editor"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "mt-2 flex justify-end",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							size: "sm",
+							variant: "primary",
+							"data-testid": "note-add",
+							disabled: isEmptyHtml(text),
+							onClick: submit,
+							children: t("threadAdd")
 						})
-					]
+					})]
 				})
 			]
 		})
@@ -14332,7 +14885,7 @@ var TaskCard = (0, import_react.memo)(function TaskCard({ task, now, tracked, wo
 	const done = isDone(task);
 	const color = done ? DONE_COLOR : PRIORITY_COLOR[task.priority];
 	const thread = splitNotes(task.notes);
-	const pics = thread.notes.reduce((n, x) => n + x.images.length, 0);
+	const pics = thread.notes.reduce((n, x) => n + x.images.length + (x.html?.match(/<img/g)?.length ?? 0), 0);
 	const edited = task.updatedBy !== task.createdBy || task.updatedAt > task.createdAt + 6e4;
 	const commit = () => {
 		if (cancelled.current) {
@@ -14658,11 +15211,15 @@ var EMPTY = {
 	priority: "low",
 	target: 1,
 	touched: false,
-	due: ""
+	due: "",
+	note: "",
+	noteOpen: false
 };
 function TaskComposer({ inputRef }) {
 	const t = useT(S);
 	const c = useT(core);
+	const r = useT(R);
+	const profile = useApp((s) => s.profile);
 	const dispatch = useApp((s) => s.dispatch);
 	const [draft, setDraft, clearDraft] = useDraft("tasks.composer", EMPTY);
 	const [focused, setFocused] = (0, import_react.useState)(false);
@@ -14671,7 +15228,7 @@ function TaskComposer({ inputRef }) {
 		...draft
 	};
 	const title = d.title.trim();
-	const open = focused || d.title !== "" || d.due !== "" || d.touched;
+	const open = focused || d.title !== "" || d.due !== "" || d.touched || !!d.noteOpen;
 	const suggested = suggestTarget(d.title);
 	const detected = !d.touched && suggested !== void 0 && suggested === d.target;
 	const submit = () => {
@@ -14679,12 +15236,14 @@ function TaskComposer({ inputRef }) {
 			inputRef.current?.focus();
 			return;
 		}
+		const html = isEmptyHtml(d.note) ? "" : sanitizeHtml(d.note);
 		dispatch({
 			type: "task/add",
 			title,
 			priority: d.priority,
 			targetCount: d.target,
-			dueDate: d.due || void 0
+			dueDate: d.due || void 0,
+			notes: html ? joinNotes("", [makeNote(profile, html, htmlToText(html))]) : void 0
 		});
 		clearDraft();
 		inputRef.current?.focus();
@@ -14742,58 +15301,86 @@ function TaskComposer({ inputRef }) {
 				inert: !open,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-col gap-2 border-t hairline p-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PriorityPicker, {
-						value: d.priority,
-						onChange: (priority) => setDraft((p) => ({
-							...EMPTY,
-							...p,
-							priority
-						}))
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-1.5",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "flex items-center gap-1 pl-1 text-[12px] text-label-2",
-								title: detected ? t("countDetected") : void 0,
-								children: [t("count"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
-									name: "sparkles",
-									size: 12,
-									className: cx("spring text-accent transition-[opacity,transform]", detected ? "scale-100 opacity-100" : "scale-50 opacity-0")
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stepper, {
-								label: t("count"),
-								value: d.target,
-								onChange: (target) => setDraft((p) => ({
-									...EMPTY,
-									...p,
-									target,
-									touched: true
-								}))
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DueField, {
-								value: d.due,
-								onChange: (due) => setDraft((p) => ({
-									...EMPTY,
-									...p,
-									due
-								}))
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "submit",
-								disabled: !title,
-								"aria-label": c("add"),
-								title: `${c("add")} ⏎`,
-								className: "spring flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-white shadow-[0_1px_2px_rgba(0,0,0,0.14),inset_0_0.5px_0_rgba(255,255,255,0.25)] transition-[transform,opacity,filter] hover:brightness-110 active:scale-90 disabled:opacity-30",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
-									name: "plus",
-									size: 15,
-									strokeWidth: 2.2
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PriorityPicker, {
+							value: d.priority,
+							onChange: (priority) => setDraft((p) => ({
+								...EMPTY,
+								...p,
+								priority
+							}))
+						}),
+						d.noteOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RichEditor, {
+							value: d.note ?? "",
+							onChange: (note) => setDraft((p) => ({
+								...EMPTY,
+								...p,
+								note
+							})),
+							placeholder: r("notePlaceholder"),
+							minHeight: 60,
+							onSubmit: submit,
+							testid: "composer-note"
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							"data-testid": "composer-add-note",
+							onClick: () => setDraft((p) => ({
+								...EMPTY,
+								...p,
+								noteOpen: true
+							})),
+							className: "flex h-7 items-center gap-1.5 rounded-[8px] px-2 text-[12px] font-medium text-accent transition-colors hover:bg-fill-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+								name: "doc",
+								size: 13
+							}), r("addNote")]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1.5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "flex items-center gap-1 pl-1 text-[12px] text-label-2",
+									title: detected ? t("countDetected") : void 0,
+									children: [t("count"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+										name: "sparkles",
+										size: 12,
+										className: cx("spring text-accent transition-[opacity,transform]", detected ? "scale-100 opacity-100" : "scale-50 opacity-0")
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stepper, {
+									label: t("count"),
+									value: d.target,
+									onChange: (target) => setDraft((p) => ({
+										...EMPTY,
+										...p,
+										target,
+										touched: true
+									}))
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DueField, {
+									value: d.due,
+									onChange: (due) => setDraft((p) => ({
+										...EMPTY,
+										...p,
+										due
+									}))
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "submit",
+									disabled: !title,
+									"aria-label": c("add"),
+									title: `${c("add")} ⏎`,
+									className: "spring flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-white shadow-[0_1px_2px_rgba(0,0,0,0.14),inset_0_0.5px_0_rgba(255,255,255,0.25)] transition-[transform,opacity,filter] hover:brightness-110 active:scale-90 disabled:opacity-30",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+										name: "plus",
+										size: 15,
+										strokeWidth: 2.2
+									})
 								})
-							})
-						]
-					})]
+							]
+						})
+					]
 				})
 			})
 		})]
@@ -15121,6 +15708,46 @@ function addCustomStep(ev, title) {
 		priority: "medium"
 	});
 }
+// src/renderer/src/features/calendar/links.ts
+var RE = /^\[(scenariusz|pliki|notatka)\]\s*(.*)$/i;
+function unpackNotes(raw) {
+	const out = {
+		notes: "",
+		script: "",
+		files: ""
+	};
+	const rest = [];
+	for (const line of (raw ?? "").split("\n")) {
+		const m = RE.exec(line.trim());
+		if (!m) rest.push(line);
+		else if (m[1].toLowerCase() === "notatka") try {
+			const v = JSON.parse(m[2]);
+			if (typeof v === "string") out.rich = v;
+		} catch {}
+		else if (m[1].toLowerCase() === "scenariusz") out.script = m[2].trim();
+		else out.files = m[2].trim();
+	}
+	out.notes = rest.join("\n").trim();
+	return out;
+}
+function packNotes({ notes, script, files, rich }) {
+	const lines = [notes.trim()];
+	if (rich) lines.push(`[notatka] ${JSON.stringify(rich)}`);
+	if (script.trim()) lines.push(`[scenariusz] ${script.trim()}`);
+	if (files.trim()) lines.push(`[pliki] ${files.trim()}`);
+	return lines.filter(Boolean).join("\n") || void 0;
+}
+/** Turns what the user pasted into something clickable: web links and Windows / UNC paths. */
+function toHref(link) {
+	const v = link.trim().replace(/^"(.*)"$/, "$1");
+	if (!v) return null;
+	if (/^https?:\/\//i.test(v)) return v;
+	if (/^www\./i.test(v)) return `https://${v}`;
+	if (/^[a-z]:[\\/]/i.test(v)) return "file:///" + encodeURI(v.replace(/\\/g, "/"));
+	if (/^\\\\/.test(v)) return "file:" + encodeURI(v.replace(/\\/g, "/"));
+	if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v)) return `https://${v}`;
+	return null;
+}
 // src/renderer/src/features/tasks/FilmGroupCard.tsx
 var PURPLE = "var(--purple)";
 var FilmGroupCard = (0, import_react.memo)(function FilmGroupCard({ group, open, onToggle, renderTask }) {
@@ -15134,6 +15761,7 @@ var FilmGroupCard = (0, import_react.memo)(function FilmGroupCard({ group, open,
 		month: "short"
 	});
 	const total = tasks.length;
+	const filmNote = unpackNotes(ev.notes).rich;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
 		"data-film-group": ev.id,
 		className: "list-none",
@@ -15195,6 +15823,14 @@ var FilmGroupCard = (0, import_react.memo)(function FilmGroupCard({ group, open,
 				open && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "animate-in px-2 pb-2",
 					children: [
+						filmNote && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							"data-testid": "film-note",
+							className: "mb-2 rounded-[10px] bg-surface px-3 py-2 shadow-[0_0_0_0.5px_var(--separator)]",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RichView, {
+								html: filmNote,
+								className: "!text-[12.5px]"
+							})
+						}),
 						total > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 							className: "m-0 flex list-none flex-col gap-1.5 p-0",
 							children: tasks.map((x) => renderTask(x.id))
@@ -15849,7 +16485,7 @@ function useNotifications() {
 					by: n.by,
 					at: n.at,
 					taskId: task.id,
-					image: n.images[0],
+					image: n.images[0] ?? firstImage(n.html),
 					title: t("noteBy", { who: PROFILES[n.by].name }),
 					body: `${task.title} — ${n.text || (n.images.length ? `📷 ${t("picture")}` : "")}`
 				});
@@ -16241,7 +16877,7 @@ function Sidebar() {
 				className: "flex items-center justify-between px-3 pt-1 pb-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 					className: "text-[10.5px] text-label-3",
-					children: ["v", update?.rendererVersion ?? "1.0.9"]
+					children: ["v", update?.rendererVersion ?? "1.0.10"]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
 					icon: THEME_ICON[theme],
 					label: `Motyw: ${theme}`,
@@ -16418,4 +17054,4 @@ function App() {
 }
 // src/renderer/src/main.tsx
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}) }));
-export { formatDuration as $, fileToAvatar as A, setActivity as B, SectionHeader as C, TextArea as D, Tag as E, defineStrings as F, useIsBoss as G, useTaskDrop as H, useLocale as I, addDays as J, useTasks as K, useT as L, require_jsx_runtime as M, cx as N, TextField as O, core as P, formatClock as Q, useNow as R, PriorityDot as S, Sheet as T, useApp as U, useRecentActivities as V, useEntries as W, dateKey as X, combine as Y, dayRange as Z, EmptyState as _, longestStreak as a, timeOfDay as at, PRIORITY_COLOR as b, toCsv as c, SPECIAL_APPS as ct, appInitials as d, require_react as dt, monthDays as et, useAppLabel as f, __toESM as ft, Card as g, Button as h, entriesInDay as i, startOfWeek as it, Icon as j, Avatar as k, totalSeconds as l, normalizeTarget as lt, A as m, appBreakdown as n, parseKey as nt, overlap as o, weekDays as ot, hashPin as p, api as q, dayStats as r, sameMonth as rt, progressOnDay as s, PROFILES as st, activityBreakdown as t, monthGrid as tt, appColor as u, require_react_dom as ut, Field as v, Segmented as w, Page as x, IconButton as y, useDraft as z };
+export { useEntries as $, Page as A, Icon as B, A as C, Field as D, EmptyState as E, Tag as F, useLocale as G, cx as H, TextArea as I, useDraft as J, useT as K, TextField as L, SectionHeader as M, Segmented as N, IconButton as O, Sheet as P, useApp as Q, Avatar as R, sanitizeHtml as S, Card as T, core as U, require_jsx_runtime as V, defineStrings as W, useRecentActivities as X, setActivity as Y, useTaskDrop as Z, RichEditor as _, SPECIAL_APPS as _t, longestStreak as a, dateKey as at, escapeText as b, require_react as bt, toCsv as c, formatDuration as ct, appInitials as d, parseKey as dt, useIsBoss as et, useAppLabel as f, sameMonth as ft, unpackNotes as g, PROFILES as gt, toHref as h, weekDays as ht, entriesInDay as i, combine as it, PriorityDot as j, PRIORITY_COLOR as k, totalSeconds as l, monthDays as lt, packNotes as m, timeOfDay as mt, appBreakdown as n, api as nt, overlap as o, dayRange as ot, hashPin as p, startOfWeek as pt, useNow as q, dayStats as r, addDays as rt, progressOnDay as s, formatClock as st, activityBreakdown as t, useTasks as tt, appColor as u, monthGrid as ut, RichView as v, normalizeTarget as vt, Button as w, isEmptyHtml as x, __toESM as xt, R as y, require_react_dom as yt, fileToAvatar as z };

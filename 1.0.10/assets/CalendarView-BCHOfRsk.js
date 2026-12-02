@@ -1,41 +1,6 @@
-import { D as TextArea, E as Tag, F as defineStrings, I as useLocale, J as addDays, K as useTasks, L as useT, M as require_jsx_runtime, N as cx, O as TextField, P as core, R as useNow, S as PriorityDot, T as Sheet, U as useApp, X as dateKey, Y as combine, _ as EmptyState, dt as require_react, ft as __toESM, g as Card, h as Button, j as Icon, k as Avatar, nt as parseKey, ot as weekDays, rt as sameMonth, tt as monthGrid, v as Field, w as Segmented, x as Page, y as IconButton, z as useDraft } from "./index-CKC9jUuc.js";
-// src/renderer/src/features/calendar/links.ts
-var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
-var RE = /^\[(scenariusz|pliki)\]\s*(.*)$/i;
-function unpackNotes(raw) {
-	const out = {
-		notes: "",
-		script: "",
-		files: ""
-	};
-	const rest = [];
-	for (const line of (raw ?? "").split("\n")) {
-		const m = RE.exec(line.trim());
-		if (!m) rest.push(line);
-		else if (m[1].toLowerCase() === "scenariusz") out.script = m[2].trim();
-		else out.files = m[2].trim();
-	}
-	out.notes = rest.join("\n").trim();
-	return out;
-}
-function packNotes({ notes, script, files }) {
-	const lines = [notes.trim()];
-	if (script.trim()) lines.push(`[scenariusz] ${script.trim()}`);
-	if (files.trim()) lines.push(`[pliki] ${files.trim()}`);
-	return lines.filter(Boolean).join("\n") || void 0;
-}
-/** Turns what the user pasted into something clickable: web links and Windows / UNC paths. */
-function toHref(link) {
-	const v = link.trim().replace(/^"(.*)"$/, "$1");
-	if (!v) return null;
-	if (/^https?:\/\//i.test(v)) return v;
-	if (/^www\./i.test(v)) return `https://${v}`;
-	if (/^[a-z]:[\\/]/i.test(v)) return "file:///" + encodeURI(v.replace(/\\/g, "/"));
-	if (/^\\\\/.test(v)) return "file:" + encodeURI(v.replace(/\\/g, "/"));
-	if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v)) return `https://${v}`;
-	return null;
-}
+import { A as Page, B as Icon, D as Field, E as EmptyState, F as Tag, G as useLocale, H as cx, J as useDraft, K as useT, L as TextField, N as Segmented, O as IconButton, P as Sheet, Q as useApp, R as Avatar, S as sanitizeHtml, T as Card, U as core, V as require_jsx_runtime, W as defineStrings, _ as RichEditor, at as dateKey, b as escapeText, bt as require_react, dt as parseKey, ft as sameMonth, g as unpackNotes, h as toHref, ht as weekDays, it as combine, j as PriorityDot, m as packNotes, q as useNow, rt as addDays, tt as useTasks, ut as monthGrid, v as RichView, w as Button, x as isEmptyHtml, xt as __toESM, y as R } from "./index-VPS75fGd.js";
 // src/renderer/src/features/calendar/model.ts
+var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var CATEGORIES = [
 	"publication",
 	"deadline",
@@ -85,7 +50,7 @@ function draftFromEvent(e) {
 		time: e.time ?? "",
 		category: e.category,
 		platform: e.platform ?? "",
-		notes: l.notes,
+		notes: l.rich ?? (l.notes ? escapeText(l.notes) : ""),
 		script: l.script,
 		files: l.files
 	};
@@ -574,6 +539,10 @@ function EventRow({ event, now, dateLabel, onEdit }) {
 							link: links.files
 						})]
 					}),
+					links.rich && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RichView, {
+						html: links.rich,
+						className: "mt-1.5 !text-[12.5px] text-label-2"
+					}),
 					links.notes && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "mt-1.5 text-[12px] leading-snug break-words whitespace-pre-wrap text-label-2",
 						children: links.notes
@@ -693,6 +662,7 @@ function focusQuickCreate() {
 function QuickCreate({ day }) {
 	const t = useT(S);
 	const c = useT(core);
+	const r = useT(R);
 	const dispatch = useApp((s) => s.dispatch);
 	const [q, setQ] = useDraft(DRAFT.quick, EMPTY_QUICK);
 	const patch = (p) => setQ((prev) => ({
@@ -711,17 +681,20 @@ function QuickCreate({ day }) {
 			time: q.time || void 0,
 			category: q.category,
 			platform: publication ? q.platform || void 0 : void 0,
-			notes: publication ? packNotes({
+			notes: packNotes({
 				notes: "",
-				script: q.script ?? "",
-				files: q.files ?? ""
-			}) : void 0
+				script: publication ? q.script ?? "" : "",
+				files: publication ? q.files ?? "" : "",
+				rich: isEmptyHtml(q.note) ? void 0 : sanitizeHtml(q.note)
+			})
 		});
 		patch({
 			title: "",
 			time: "",
 			script: "",
-			files: ""
+			files: "",
+			note: "",
+			noteOpen: false
 		});
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
@@ -789,6 +762,22 @@ function QuickCreate({ day }) {
 						onChange: (e) => patch({ [key]: e.target.value })
 					})]
 				}, key))
+			}),
+			q.noteOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RichEditor, {
+				value: q.note ?? "",
+				onChange: (note) => patch({ note }),
+				placeholder: r("notePlaceholder"),
+				minHeight: 60,
+				testid: "quick-note"
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				type: "button",
+				"data-testid": "quick-add-note",
+				onClick: () => patch({ noteOpen: true }),
+				className: "flex h-7 items-center gap-1.5 rounded-[8px] px-1.5 text-[12px] font-medium text-accent transition-colors hover:bg-fill-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+					name: "doc",
+					size: 13
+				}), r("addNote")]
 			})
 		]
 	});
@@ -1011,9 +1000,10 @@ function EventSheet({ onSaved }) {
 			category: draft.category,
 			platform: publication ? draft.platform || void 0 : void 0,
 			notes: packNotes({
-				notes: draft.notes ?? "",
+				notes: "",
 				script: draft.script ?? "",
-				files: draft.files ?? ""
+				files: draft.files ?? "",
+				rich: isEmptyHtml(draft.notes) ? void 0 : sanitizeHtml(draft.notes)
 			})
 		};
 		if (draft.id) dispatch({
@@ -1143,11 +1133,12 @@ function EventSheet({ onSaved }) {
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Field, {
 					label: t("fieldNotes"),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TextArea, {
-						rows: 3,
-						value: draft.notes,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RichEditor, {
+						value: draft.notes ?? "",
+						onChange: (notes) => patch({ notes }),
 						placeholder: t("notesPlaceholder"),
-						onChange: (e) => patch({ notes: e.target.value })
+						minHeight: 70,
+						testid: "event-note"
 					})
 				}),
 				event && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
