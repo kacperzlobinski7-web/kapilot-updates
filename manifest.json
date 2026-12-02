@@ -1,39 +1,39 @@
 {
-  "version": "1.0.8",
+  "version": "1.0.9",
   "minShell": "1.0.4",
   "files": [
     {
-      "path": "assets/CalendarView-BouUeWad.js",
-      "sha256": "e1633649271d191bd5f3c1b88421284bd8906a44ed203117f7a5d3a19747a631"
+      "path": "assets/CalendarView-ptfKRnHw.js",
+      "sha256": "67398b41ae3b5fb7417981e24d0a229fba2761f38677863e6b9837e5d72419d9"
     },
     {
-      "path": "assets/DayStrip-BC-Mfz6o.js",
-      "sha256": "8d4284620c08855849083af5f01dc86c7bb592864365d034c2d8e163b8803b26"
+      "path": "assets/DayStrip-ZOMpJBx5.js",
+      "sha256": "0dbbb3c100679d867f75a32ae787103ce49759db64f561a09aca782d692eca7c"
     },
     {
-      "path": "assets/SettingsView-CsX-1qt1.js",
-      "sha256": "e4879226ac2bf9f2cbdd8511673303aad80d3d0da7779691ce7ab32f8d27c8b1"
+      "path": "assets/SettingsView-B0kpt3qs.js",
+      "sha256": "bdf27bf4ad55ed4d06dca9121d0b9c180fa5a95d8e24fc36f5db46ccb1eeb557"
     },
     {
-      "path": "assets/StatsView-Bj8eAmh1.js",
-      "sha256": "f6da78d3542478de6291c3e90e31f34c1294be4ce345ce331fc44f713574b5df"
+      "path": "assets/StatsView-k_WeZ-5_.js",
+      "sha256": "eca8a0d8f88d4f4707013e83fd87bf7b332ac69fcaa270762ec6bcb9b1accde2"
     },
     {
-      "path": "assets/TodayView-BuObEjDa.js",
-      "sha256": "b4aa2cef3b30e539f023592da20f42b64484ea30c161a234200b087586113038"
+      "path": "assets/TodayView-s1-1pXXa.js",
+      "sha256": "91b1bc54d1db4d4d6aa1e273dda6fba6621f26060d4683036b11eb0670cbbd86"
+    },
+    {
+      "path": "assets/index-CKC9jUuc.js",
+      "sha256": "b700d79f3bcffa9979d39d456908db22c0240ec9833c674e1d58b8d2de0dbd56"
     },
     {
       "path": "assets/index-DMavKY19.css",
       "sha256": "160cb772899f7a2f366594fcfc33bb9d56266f24f9c7284c81a944b387296311"
     },
     {
-      "path": "assets/index-r85UNwJt.js",
-      "sha256": "60740897244d23219c534df62843242a596c2b733a0a5be5cd9bee6a319093d4"
-    },
-    {
       "path": "index.html",
-      "sha256": "d0039d6b78ebb571fd5c7da379e4e128543b87b265eba3ec3bd3d0a6a8daf814"
+      "sha256": "17e9370753ab11631f485578f0cd23fd79e84f23120fad8e2d8154b109105b5b"
     }
   ],
-  "notes": "Notatki ze zdjęciami w zadaniach (ikona dokumentu na karcie zadania, zdjęcie wklejasz Ctrl+V).\nPowiadomienia: nowa notatka albo nowy wpis w kalendarzu od drugiej osoby."
+  "notes": "Zadanie odhaczone jako zrobione samo znika z pola „Nad czym pracujesz?”.\nStatystyki → Dzień: przy każdym zadaniu widać, ile czasu nad nim pracowałeś."
 }

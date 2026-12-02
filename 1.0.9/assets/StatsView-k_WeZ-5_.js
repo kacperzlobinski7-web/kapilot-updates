@@ -1,5 +1,5 @@
-import { $ as formatDuration, E as Tag, F as defineStrings, G as useIsBoss, I as useLocale, J as addDays, K as useTasks, L as useT, M as require_jsx_runtime, N as cx, P as core, R as useNow, U as useApp, W as useEntries, X as dateKey, Z as dayRange, _ as EmptyState, a as longestStreak, at as timeOfDay, c as toCsv, dt as require_react, et as monthDays, f as useAppLabel, ft as __toESM, g as Card, h as Button, i as entriesInDay, it as startOfWeek, j as Icon, l as totalSeconds, n as appBreakdown, nt as parseKey, o as overlap, ot as weekDays, q as api, r as dayStats, rt as sameMonth, s as progressOnDay, tt as monthGrid, u as appColor, ut as require_react_dom, w as Segmented, x as Page, y as IconButton } from "./index-r85UNwJt.js";
-import { n as ActivityList, t as DayStrip } from "./DayStrip-BC-Mfz6o.js";
+import { $ as formatDuration, E as Tag, F as defineStrings, G as useIsBoss, I as useLocale, J as addDays, K as useTasks, L as useT, M as require_jsx_runtime, N as cx, P as core, R as useNow, U as useApp, W as useEntries, X as dateKey, Z as dayRange, _ as EmptyState, a as longestStreak, at as timeOfDay, c as toCsv, dt as require_react, et as monthDays, f as useAppLabel, ft as __toESM, g as Card, h as Button, i as entriesInDay, it as startOfWeek, j as Icon, l as totalSeconds, n as appBreakdown, nt as parseKey, o as overlap, ot as weekDays, q as api, r as dayStats, rt as sameMonth, s as progressOnDay, tt as monthGrid, u as appColor, ut as require_react_dom, w as Segmented, x as Page, y as IconButton } from "./index-CKC9jUuc.js";
+import { n as ActivityList, t as DayStrip } from "./DayStrip-ZOMpJBx5.js";
 // src/renderer/src/features/stats/strings.ts
 var S = defineStrings({
 	titleMine: "Mój czas pracy",
@@ -30,8 +30,10 @@ var S = defineStrings({
 	edited: "Poprawiony ręcznie",
 	apps: "Aplikacje",
 	appsCount: "Aplikacje · {n}",
-	progress: "Postęp w zadaniach",
-	progressEmpty: "Tego dnia nie odnotowano postępu w zadaniach.",
+	progress: "Zadania i czas pracy",
+	taskTime: "{d} pracy",
+	taskTimeTotal: "łącznie {d}",
+	progressEmpty: "Tego dnia nie odnotowano postępu ani pracy nad zadaniami. Przeciągnij zadanie na timer, żeby liczyć jego czas.",
 	done: "Ukończone",
 	emptyDayTitle: "Brak zapisanego czasu",
 	emptyDayMine: "Tego dnia timer nie był uruchomiony i nie ma wpisów ręcznych.",
@@ -111,7 +113,9 @@ var S = defineStrings({
 	edited: "Adjusted by hand",
 	apps: "Applications",
 	appsCount: "Applications · {n}",
-	progress: "Task progress",
+	progress: "Tasks and time",
+	taskTime: "{d} of work",
+	taskTimeTotal: "{d} in total",
 	progressEmpty: "No task progress was recorded on this day.",
 	done: "Completed",
 	emptyDayTitle: "No time recorded",
@@ -587,7 +591,37 @@ function DailyView() {
 	const [hoverApp, setHoverApp] = (0, import_react.useState)(null);
 	const stat = (0, import_react.useMemo)(() => dayStats(entries, [day])[0], [entries, day]);
 	const dayEntries = (0, import_react.useMemo)(() => entriesInDay(entries, day), [entries, day]);
-	const progress = (0, import_react.useMemo)(() => progressOnDay(tasks, day), [tasks, day]);
+	const progress = (0, import_react.useMemo)(() => {
+		const [from, to] = dayRange(day);
+		const dayTime = /* @__PURE__ */ new Map();
+		const allTime = /* @__PURE__ */ new Map();
+		for (const e of entries) {
+			if (!e.taskId) continue;
+			allTime.set(e.taskId, (allTime.get(e.taskId) ?? 0) + Math.max(0, e.end - e.start) / 1e3);
+			const s = overlap(e, from, to);
+			if (s > 0) dayTime.set(e.taskId, (dayTime.get(e.taskId) ?? 0) + s);
+		}
+		const rows = progressOnDay(tasks, day).map((p) => ({
+			...p,
+			seconds: dayTime.get(p.task.id) ?? 0,
+			total: allTime.get(p.task.id) ?? 0
+		}));
+		const seen = new Set(rows.map((r) => r.task.id));
+		for (const task of tasks) {
+			if (seen.has(task.id) || !(dayTime.get(task.id) ?? 0)) continue;
+			rows.push({
+				task,
+				delta: 0,
+				seconds: dayTime.get(task.id),
+				total: allTime.get(task.id) ?? 0
+			});
+		}
+		return rows.sort((a, b) => b.seconds - a.seconds || b.delta - a.delta);
+	}, [
+		tasks,
+		day,
+		entries
+	]);
 	const [from, to] = dayRange(day);
 	const first = dayEntries.length ? Math.max(from, Math.min(...dayEntries.map((e) => e.start))) : 0;
 	const last = dayEntries.length ? Math.min(to, Math.max(...dayEntries.map((e) => e.end))) : 0;
@@ -727,18 +761,24 @@ function DailyView() {
 						children: t("progressEmpty")
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 						className: "space-y-0.5",
-						children: progress.map(({ task, delta }) => {
+						children: progress.map(({ task, delta, seconds, total }) => {
 							const done = task.completedCount >= task.targetCount;
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
 								className: "flex items-center gap-2.5 py-1.5",
 								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									delta !== 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "tabular inline-flex h-6 min-w-9 shrink-0 items-center justify-center rounded-[7px] px-1.5 text-[12px] font-semibold",
 										style: {
 											color: delta > 0 ? "var(--green)" : "var(--red)",
 											background: `color-mix(in srgb, ${delta > 0 ? "var(--green)" : "var(--red)"} 14%, transparent)`
 										},
 										children: delta > 0 ? `+${delta}` : `−${Math.abs(delta)}`
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "inline-flex h-6 min-w-9 shrink-0 items-center justify-center rounded-[7px] bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-accent",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+											name: "timer",
+											size: 13
+										})
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "min-w-0 flex-1",
@@ -750,7 +790,13 @@ function DailyView() {
 											children: [
 												task.completedCount,
 												" / ",
-												task.targetCount
+												task.targetCount,
+												seconds > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [" · ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													"data-testid": "task-day-time",
+													className: "font-medium text-accent",
+													children: t("taskTime", { d: formatDuration(seconds) })
+												})] }),
+												total > seconds + 59 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [" · ", t("taskTimeTotal", { d: formatDuration(total) })] })
 											]
 										})]
 									}),

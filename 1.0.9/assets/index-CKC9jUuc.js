@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-BuObEjDa.js","./DayStrip-BC-Mfz6o.js","./StatsView-Bj8eAmh1.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-s1-1pXXa.js","./DayStrip-ZOMpJBx5.js","./StatsView-k_WeZ-5_.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -12520,7 +12520,7 @@ function createWebBackend() {
 	engine.boot();
 	const upd = {
 		phase: "disabled",
-		rendererVersion: "1.0.8",
+		rendererVersion: "1.0.9",
 		shellVersion: "web",
 		message: "Wersja przeglądarkowa — aktualizacje przez przeładowanie (HMR w trybie dev)"
 	};
@@ -12719,7 +12719,7 @@ function useBootstrap() {
 				if (snap.drafts) patch.drafts = snap.drafts;
 			}
 			useApp.setState(patch);
-			api.ui.ready("1.0.8");
+			api.ui.ready("1.0.9");
 			if (api.kind === "electron" && !data.local.updateFeedUrl) api.dispatch({
 				type: "local/set",
 				patch: { updateFeedUrl: DEFAULT_UPDATE_FEED }
@@ -12880,28 +12880,28 @@ var FEATURES = [
 		icon: "timer",
 		label: "navToday",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-BuObEjDa.js"), __vite__mapDeps([0,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-s1-1pXXa.js"), __vite__mapDeps([0,1]), import.meta.url))
 	},
 	{
 		id: "stats",
 		icon: "chart",
 		label: "navStats",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-Bj8eAmh1.js"), __vite__mapDeps([2,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-k_WeZ-5_.js"), __vite__mapDeps([2,1]), import.meta.url))
 	},
 	{
 		id: "calendar",
 		icon: "calendar",
 		label: "navCalendar",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-BouUeWad.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-ptfKRnHw.js"), [], import.meta.url))
 	},
 	{
 		id: "settings",
 		icon: "gear",
 		label: "navSettings",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-CsX-1qt1.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-B0kpt3qs.js"), [], import.meta.url))
 	}
 ];
 // src/renderer/src/lib/activity.ts
@@ -12972,6 +12972,16 @@ function useRecentActivities(n = 6) {
 		}
 		return out;
 	}, [entries, n]);
+}
+/** When the task the timer is working on gets ticked off (here or on the other computer)
+*  or deleted, the activity field clears itself — time after that is no longer billed to it. */
+function useActivityAutoClear() {
+	const taskId = useApp((s) => s.data?.local.activity?.taskId);
+	const task = useApp((s) => taskId ? s.data?.tasks[taskId] : void 0);
+	const finished = !!taskId && (!task || task.deleted || isDone(task));
+	(0, import_react.useEffect)(() => {
+		if (finished) setActivity(null);
+	}, [finished]);
 }
 // src/renderer/src/hooks/useDraft.ts
 /**
@@ -16231,7 +16241,7 @@ function Sidebar() {
 				className: "flex items-center justify-between px-3 pt-1 pb-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 					className: "text-[10.5px] text-label-3",
-					children: ["v", update?.rendererVersion ?? "1.0.8"]
+					children: ["v", update?.rendererVersion ?? "1.0.9"]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
 					icon: THEME_ICON[theme],
 					label: `Motyw: ${theme}`,
@@ -16377,6 +16387,7 @@ var ErrorBoundary = class extends import_react.Component {
 function App() {
 	useBootstrap();
 	useThemeClass();
+	useActivityAutoClear();
 	const ready = useApp((s) => !!s.data);
 	const route = useApp((s) => s.route);
 	const profile = useApp((s) => s.profile);

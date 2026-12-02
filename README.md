@@ -2,7 +2,7 @@
 
 Kanał aktualizacji interfejsu aplikacji Kapilot. Aplikacja sama pobiera stąd nowe wersje.
 
-Aktualna wersja: **1.0.8**
+Aktualna wersja: **1.0.9**
 
-Notatki ze zdjęciami w zadaniach (ikona dokumentu na karcie zadania, zdjęcie wklejasz Ctrl+V).
-Powiadomienia: nowa notatka albo nowy wpis w kalendarzu od drugiej osoby.
+Zadanie odhaczone jako zrobione samo znika z pola „Nad czym pracujesz?”.
+Statystyki → Dzień: przy każdym zadaniu widać, ile czasu nad nim pracowałeś.
