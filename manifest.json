@@ -1,39 +1,39 @@
 {
-  "version": "1.0.11",
+  "version": "1.0.12",
   "minShell": "1.0.4",
   "files": [
     {
-      "path": "assets/CalendarView-D5iVaA-O.js",
-      "sha256": "f915d8c1703953000b4a2b39dbea377251c741899f2d6f14b171611633f87d25"
+      "path": "assets/CalendarView-C4EouWJZ.js",
+      "sha256": "bbd20054ff5669c6c930a6eabfde7d138f4796c06442f3d0da5bde9121b67275"
     },
     {
-      "path": "assets/DayStrip-C1qMz5X9.js",
-      "sha256": "7ad61748d01c33b69c3fda7d629e887682c49ac5762713e864f2d5d430bf58ed"
+      "path": "assets/DayStrip-BcugGOlD.js",
+      "sha256": "a8d747af7a33e45131ee4ad0b23ab7eb4761d42c5aec31836f1c5deb86395e72"
     },
     {
-      "path": "assets/SettingsView-huVz_HUm.js",
-      "sha256": "7edbef5e45b0901714ee4097eafeac38e4b44ab57e86dc364bca7f9245224bc8"
+      "path": "assets/SettingsView-Cv7hgcBs.js",
+      "sha256": "5bf92cc90776730c984f6cc4e9533d0ce7c7c94a95a69feb863a8a3f2da7b2c3"
     },
     {
-      "path": "assets/StatsView-D9G9KHJX.js",
-      "sha256": "f00e76248799368711e8b5b441f29a92b08d34c95510466ac15f20a2a7905aa2"
+      "path": "assets/StatsView-Ba3X5jsN.js",
+      "sha256": "bb6d4f78ad1c4c68d0f791bf59660b8096e7c1f7b7ac058e5f69e1c280d97d11"
     },
     {
-      "path": "assets/TodayView-BopwuycJ.js",
-      "sha256": "e6de16769a8a6fac17ec2647bb29193c56e98cd889336f61174d1a7c328607f1"
+      "path": "assets/TodayView-D1HSRPuj.js",
+      "sha256": "5c395e85e9b14d8d2fb14266d515ea5115012438bb9af37788472f9aaaadcc4f"
     },
     {
-      "path": "assets/index-CNjnSiKX.css",
-      "sha256": "f521058a1230a75535fff729e5c9daf3e2f7eb2ebd8de85fad9a8328bf352fc3"
+      "path": "assets/index-C09FYQfe.css",
+      "sha256": "5078573fb1f10db2c134e30e95fa2b8d11fe903d19f488d579e1ba43fac0e7ee"
     },
     {
-      "path": "assets/index-CYw-QwHo.js",
-      "sha256": "10ef444830bdb279e857beba197ec81291e6119146741cdff8f863af01cfc95a"
+      "path": "assets/index-D9MH1l-E.js",
+      "sha256": "d90c073e3417c4baf01d0a21132200754256487c0f7c92c1262571453993d836"
     },
     {
       "path": "index.html",
-      "sha256": "903c9a847a70607247576faafbea3199fa2a126e84c4038f6db188baeece169d"
+      "sha256": "2f4edf844394fbc449622e296afd19ac323d73a378643ba9626954f60cae0439"
     }
   ],
-  "notes": "Pole notatki widać od razu (bez przycisku „Dodaj notatkę”).\nNotatkę powiększysz, ciągnąc pasek pod nią w dół; listę zadań poszerzysz, ciągnąc jej lewą krawędź. Po dodaniu zadania wszystko wraca do normalnego rozmiaru (dwuklik też przywraca)."
+  "notes": "Kalendarz: panel dnia poszerzysz, ciągnąc jego lewą krawędź (dwuklik albo dodanie wpisu przywraca normalną szerokość)."
 }

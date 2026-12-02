@@ -1,4 +1,4 @@
-import { A as Page, B as Icon, D as Field, E as EmptyState, F as Tag, G as useLocale, H as cx, J as useDraft, K as useT, L as TextField, N as Segmented, O as IconButton, P as Sheet, Q as useApp, R as Avatar, S as sanitizeHtml, T as Card, U as core, V as require_jsx_runtime, W as defineStrings, _ as RichEditor, at as dateKey, b as escapeText, bt as require_react, dt as parseKey, ft as sameMonth, g as unpackNotes, h as toHref, ht as weekDays, it as combine, j as PriorityDot, m as packNotes, q as useNow, rt as addDays, tt as useTasks, ut as monthGrid, v as RichView, w as Button, x as isEmptyHtml, xt as __toESM, y as R } from "./index-CYw-QwHo.js";
+import { $ as useApp, C as sanitizeHtml, D as EmptyState, E as Card, F as Sheet, G as defineStrings, H as require_jsx_runtime, I as Tag, J as useNow, K as useLocale, M as PriorityDot, O as Field, P as Segmented, R as TextField, S as isEmptyHtml, St as __toESM, T as Button, U as cx, V as Icon, W as core, Y as useDraft, _ as RichEditor, at as combine, b as R, dt as monthGrid, ft as parseKey, g as unpackNotes, gt as weekDays, h as toHref, it as addDays, j as Page, k as IconButton, m as packNotes, nt as useTasks, ot as dateKey, pt as sameMonth, q as useT, v as RichView, x as escapeText, xt as require_react, y as startDrag, z as Avatar } from "./index-D9MH1l-E.js";
 // src/renderer/src/features/calendar/model.ts
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var CATEGORIES = [
@@ -121,6 +121,7 @@ var S = defineStrings({
 	fieldCategory: "Kategoria",
 	fieldPlatform: "Platforma",
 	fieldNotes: "Notatki",
+	resizePanel: "Przeciągnij, aby poszerzyć (dwuklik — normalna szerokość)",
 	fieldScript: "Link do scenariusza",
 	fieldFiles: "Link do plików",
 	scriptPlaceholder: "https://docs.google.com/…",
@@ -172,6 +173,7 @@ var S = defineStrings({
 	fieldCategory: "Category",
 	fieldPlatform: "Platform",
 	fieldNotes: "Notes",
+	resizePanel: "Drag to widen (double-click — normal width)",
 	fieldScript: "Script link",
 	fieldFiles: "Files link",
 	scriptPlaceholder: "https://docs.google.com/…",
@@ -659,7 +661,7 @@ function focusQuickCreate() {
 	});
 }
 /** Inline composer in the day panel. Its input lives in a draft, so a live UI update never loses it. */
-function QuickCreate({ day }) {
+function QuickCreate({ day, onAdded }) {
 	const t = useT(S);
 	const c = useT(core);
 	const r = useT(R);
@@ -696,6 +698,7 @@ function QuickCreate({ day }) {
 			note: "",
 			noteOpen: false
 		});
+		onAdded?.();
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 		onSubmit: submit,
@@ -775,7 +778,7 @@ function QuickCreate({ day }) {
 }
 // src/renderer/src/features/calendar/DayPanel.tsx
 /** Inspector for the selected date: everything on that day + inline quick-create. */
-function DayPanel({ day, today, now, locale, events, tasks, onEdit }) {
+function DayPanel({ day, today, now, locale, events, tasks, onEdit, onAdded }) {
 	const t = useT(S);
 	const c = useT(core);
 	const date = parseKey(day);
@@ -837,7 +840,10 @@ function DayPanel({ day, today, now, locale, events, tasks, onEdit }) {
 					})
 				]
 			}, `list-${day}`),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuickCreate, { day })
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuickCreate, {
+				day,
+				onAdded
+			})
 		]
 	});
 }
@@ -1188,6 +1194,8 @@ function CalendarView() {
 	const day = KEY_RE.test(String(dayRaw)) ? dayRaw : today;
 	const month = KEY_RE.test(String(monthRaw)) ? monthKey(monthRaw) : monthKey(today);
 	const view = viewRaw === "agenda" ? "agenda" : "month";
+	const [panelW, setPanelW] = (0, import_react.useState)(null);
+	const panelRef = (0, import_react.useRef)(null);
 	const eventMap = useApp((s) => s.data?.events);
 	const tasks = useTasks();
 	const events = (0, import_react.useMemo)(() => Object.values(eventMap ?? {}).filter((e) => !e.deleted), [eventMap]);
@@ -1304,17 +1312,34 @@ function CalendarView() {
 						onSelect: select,
 						onActivate: activate
 					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("aside", {
-					className: "w-full shrink-0 @[700px]:sticky @[700px]:top-0 @[700px]:w-[300px]",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DayPanel, {
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
+					ref: panelRef,
+					style: panelW ? { "--panel-w": `${panelW}px` } : void 0,
+					className: "relative w-full shrink-0 @[700px]:sticky @[700px]:top-0 @[700px]:w-[var(--panel-w,300px)]",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						role: "separator",
+						"aria-orientation": "vertical",
+						"aria-label": t("resizePanel"),
+						title: t("resizePanel"),
+						"data-testid": "day-panel-resize",
+						onPointerDown: (e) => {
+							const start = panelRef.current?.offsetWidth ?? 300;
+							const max = Math.max(300, (panelRef.current?.parentElement?.offsetWidth ?? 900) - 320);
+							startDrag(e, (dx) => setPanelW(Math.round(Math.min(max, Math.max(300, start - dx)))));
+						},
+						onDoubleClick: () => setPanelW(null),
+						className: "group/rs absolute top-0 bottom-0 -left-[11px] z-10 hidden w-[9px] cursor-col-resize @[700px]:block",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mx-auto block h-full w-[2px] rounded-full bg-transparent transition-colors group-hover/rs:bg-accent" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DayPanel, {
 						day,
 						today,
 						now,
 						locale,
+						onAdded: () => setPanelW(null),
 						events: eventsByDay.get(day) ?? NO_EVENTS,
 						tasks: tasksByDay.get(day) ?? NO_TASKS,
 						onEdit: edit
-					})
+					})]
 				})]
 			})
 		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AgendaView, {

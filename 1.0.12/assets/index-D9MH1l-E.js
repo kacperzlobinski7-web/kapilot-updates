@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-BopwuycJ.js","./DayStrip-C1qMz5X9.js","./StatsView-D9G9KHJX.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-D1HSRPuj.js","./DayStrip-BcugGOlD.js","./StatsView-Ba3X5jsN.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -12520,7 +12520,7 @@ function createWebBackend() {
 	engine.boot();
 	const upd = {
 		phase: "disabled",
-		rendererVersion: "1.0.11",
+		rendererVersion: "1.0.12",
 		shellVersion: "web",
 		message: "Wersja przeglądarkowa — aktualizacje przez przeładowanie (HMR w trybie dev)"
 	};
@@ -12719,7 +12719,7 @@ function useBootstrap() {
 				if (snap.drafts) patch.drafts = snap.drafts;
 			}
 			useApp.setState(patch);
-			api.ui.ready("1.0.11");
+			api.ui.ready("1.0.12");
 			if (api.kind === "electron" && !data.local.updateFeedUrl) api.dispatch({
 				type: "local/set",
 				patch: { updateFeedUrl: DEFAULT_UPDATE_FEED }
@@ -12880,28 +12880,28 @@ var FEATURES = [
 		icon: "timer",
 		label: "navToday",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-BopwuycJ.js"), __vite__mapDeps([0,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-D1HSRPuj.js"), __vite__mapDeps([0,1]), import.meta.url))
 	},
 	{
 		id: "stats",
 		icon: "chart",
 		label: "navStats",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-D9G9KHJX.js"), __vite__mapDeps([2,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-Ba3X5jsN.js"), __vite__mapDeps([2,1]), import.meta.url))
 	},
 	{
 		id: "calendar",
 		icon: "calendar",
 		label: "navCalendar",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-D5iVaA-O.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-C4EouWJZ.js"), [], import.meta.url))
 	},
 	{
 		id: "settings",
 		icon: "gear",
 		label: "navSettings",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-huVz_HUm.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-Cv7hgcBs.js"), [], import.meta.url))
 	}
 ];
 // src/renderer/src/lib/activity.ts
@@ -16927,7 +16927,7 @@ function Sidebar() {
 				className: "flex items-center justify-between px-3 pt-1 pb-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 					className: "text-[10.5px] text-label-3",
-					children: ["v", update?.rendererVersion ?? "1.0.11"]
+					children: ["v", update?.rendererVersion ?? "1.0.12"]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
 					icon: THEME_ICON[theme],
 					label: `Motyw: ${theme}`,
@@ -17104,4 +17104,4 @@ function App() {
 }
 // src/renderer/src/main.tsx
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}) }));
-export { useEntries as $, Page as A, Icon as B, A as C, Field as D, EmptyState as E, Tag as F, useLocale as G, cx as H, TextArea as I, useDraft as J, useT as K, TextField as L, SectionHeader as M, Segmented as N, IconButton as O, Sheet as P, useApp as Q, Avatar as R, sanitizeHtml as S, Card as T, core as U, require_jsx_runtime as V, defineStrings as W, useRecentActivities as X, setActivity as Y, useTaskDrop as Z, RichEditor as _, SPECIAL_APPS as _t, longestStreak as a, dateKey as at, escapeText as b, require_react as bt, toCsv as c, formatDuration as ct, appInitials as d, parseKey as dt, useIsBoss as et, useAppLabel as f, sameMonth as ft, unpackNotes as g, PROFILES as gt, toHref as h, weekDays as ht, entriesInDay as i, combine as it, PriorityDot as j, PRIORITY_COLOR as k, totalSeconds as l, monthDays as lt, packNotes as m, timeOfDay as mt, appBreakdown as n, api as nt, overlap as o, dayRange as ot, hashPin as p, startOfWeek as pt, useNow as q, dayStats as r, addDays as rt, progressOnDay as s, formatClock as st, activityBreakdown as t, useTasks as tt, appColor as u, monthGrid as ut, RichView as v, normalizeTarget as vt, Button as w, isEmptyHtml as x, __toESM as xt, R as y, require_react_dom as yt, fileToAvatar as z };
+export { useApp as $, PRIORITY_COLOR as A, fileToAvatar as B, sanitizeHtml as C, EmptyState as D, Card as E, Sheet as F, defineStrings as G, require_jsx_runtime as H, Tag as I, useNow as J, useLocale as K, TextArea as L, PriorityDot as M, SectionHeader as N, Field as O, Segmented as P, useTaskDrop as Q, TextField as R, isEmptyHtml as S, __toESM as St, Button as T, cx as U, Icon as V, core as W, setActivity as X, useDraft as Y, useRecentActivities as Z, RichEditor as _, PROFILES as _t, longestStreak as a, combine as at, R as b, require_react_dom as bt, toCsv as c, formatClock as ct, appInitials as d, monthGrid as dt, useEntries as et, useAppLabel as f, parseKey as ft, unpackNotes as g, weekDays as gt, toHref as h, timeOfDay as ht, entriesInDay as i, addDays as it, Page as j, IconButton as k, totalSeconds as l, formatDuration as lt, packNotes as m, startOfWeek as mt, appBreakdown as n, useTasks as nt, overlap as o, dateKey as ot, hashPin as p, sameMonth as pt, useT as q, dayStats as r, api as rt, progressOnDay as s, dayRange as st, activityBreakdown as t, useIsBoss as tt, appColor as u, monthDays as ut, RichView as v, SPECIAL_APPS as vt, A as w, escapeText as x, require_react as xt, startDrag as y, normalizeTarget as yt, Avatar as z };

@@ -448,6 +448,10 @@
     left: -3px;
   }
 
+  .-left-\[11px\] {
+    left: -11px;
+  }
+
   .left-0 {
     left: 0;
   }
@@ -3297,8 +3301,12 @@
       top: 0;
     }
 
-    .\@\[700px\]\:w-\[300px\] {
-      width: 300px;
+    .\@\[700px\]\:block {
+      display: block;
+    }
+
+    .\@\[700px\]\:w-\[var\(--panel-w\,300px\)\] {
+      width: var(--panel-w, 300px);
     }
 
     .\@\[700px\]\:flex-row {
