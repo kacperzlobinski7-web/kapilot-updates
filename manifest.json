@@ -1,0 +1,39 @@
+{
+  "version": "1.0.5",
+  "minShell": "1.0.4",
+  "files": [
+    {
+      "path": "assets/CalendarView-CE6alPZB.js",
+      "sha256": "4204b2e26544f6038db97ef59e769ae7917e1fe7d8310e249bcc7e82137efe88"
+    },
+    {
+      "path": "assets/DayStrip-CM5dwnQP.js",
+      "sha256": "99675f4a19d5d5276f8773b698566e43f1f4756de1cc3b76a7de45ec8bce2e4c"
+    },
+    {
+      "path": "assets/SettingsView-D3cHcvBd.js",
+      "sha256": "44f4bf5c3fc351d1a241379809a8dc792616a298086b441fbff226a1a76e51e6"
+    },
+    {
+      "path": "assets/StatsView-DRreklJi.js",
+      "sha256": "a92e4b20b2a44145b039c34bde222d5985abff07cdfcbc90a46d162d4a7f48b8"
+    },
+    {
+      "path": "assets/TodayView-DYFNxn-U.js",
+      "sha256": "3a929d1a0aab78c5563fa5bf57fbc70b9f64e32903f7a2bfe8e17304fc6c2e97"
+    },
+    {
+      "path": "assets/index-BvPrbP-Y.js",
+      "sha256": "6f10f46a5f46af9ffc561bd3c63b1bce4d03b5170913d0597e12713e1b5f1082"
+    },
+    {
+      "path": "assets/index-CQZjRJpI.css",
+      "sha256": "3e6b3f04a27ea21fcdd2ce05388ccb3b72e538dce73e63e63a35eaea560c33f4"
+    },
+    {
+      "path": "index.html",
+      "sha256": "74847903883d173727c34eea4679e5bb3a4163dfacb80c0ef22b33f6fbcdaf56"
+    }
+  ],
+  "notes": "Automatyczne aktualizacje: od teraz nowe wersje pojawiają się same (kanał GitHub)."
+}
