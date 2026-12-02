@@ -2,6 +2,7 @@
 
 Kanał aktualizacji interfejsu aplikacji Kapilot. Aplikacja sama pobiera stąd nowe wersje.
 
-Aktualna wersja: **1.0.7**
+Aktualna wersja: **1.0.8**
 
-Filmy z kalendarza jako grupy w zadaniach: sugerowane kroki (replayki, pocięcie, montaż, miniaturki…) — dodaj albo pomiń. Gdy wszystko zrobione, film trafia do „Gotowe”.
+Notatki ze zdjęciami w zadaniach (ikona dokumentu na karcie zadania, zdjęcie wklejasz Ctrl+V).
+Powiadomienia: nowa notatka albo nowy wpis w kalendarzu od drugiej osoby.

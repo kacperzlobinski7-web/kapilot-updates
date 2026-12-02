@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-CvWDxtKr.js","./DayStrip-DF94hT5U.js","./StatsView-D5fMKJ1L.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./TodayView-BuObEjDa.js","./DayStrip-BC-Mfz6o.js","./StatsView-Bj8eAmh1.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -12453,7 +12453,7 @@ function seedDemo(base) {
 	return s;
 }
 // src/renderer/src/backend/webBackend.ts
-var KEY = "kapilot:data:v1";
+var KEY$1 = "kapilot:data:v1";
 var UI_KEY = "kapilot:ui:v1";
 function safeGet(k) {
 	try {
@@ -12469,11 +12469,11 @@ function safeSet(k, v) {
 }
 function createWebBackend() {
 	const params = new URLSearchParams(location.search);
-	const raw = safeGet(KEY);
+	const raw = safeGet(KEY$1);
 	let state = migrate(raw ? JSON.parse(raw) : null);
 	if (!raw && !params.has("empty")) {
 		state = seedDemo(state);
-		safeSet(KEY, JSON.stringify(state));
+		safeSet(KEY$1, JSON.stringify(state));
 	}
 	const stateL = /* @__PURE__ */ new Set();
 	const liveL = /* @__PURE__ */ new Set();
@@ -12481,9 +12481,9 @@ function createWebBackend() {
 	let saveT = null;
 	const persist = () => {
 		if (saveT) return;
-		saveT = setTimeout(() => (saveT = null, safeSet(KEY, JSON.stringify(state))), 250);
+		saveT = setTimeout(() => (saveT = null, safeSet(KEY$1, JSON.stringify(state))), 250);
 	};
-	addEventListener("beforeunload", () => safeSet(KEY, JSON.stringify(state)));
+	addEventListener("beforeunload", () => safeSet(KEY$1, JSON.stringify(state)));
 	let lastInput = Date.now();
 	for (const ev of [
 		"mousemove",
@@ -12520,7 +12520,7 @@ function createWebBackend() {
 	engine.boot();
 	const upd = {
 		phase: "disabled",
-		rendererVersion: "1.0.7",
+		rendererVersion: "1.0.8",
 		shellVersion: "web",
 		message: "Wersja przeglądarkowa — aktualizacje przez przeładowanie (HMR w trybie dev)"
 	};
@@ -12719,7 +12719,7 @@ function useBootstrap() {
 				if (snap.drafts) patch.drafts = snap.drafts;
 			}
 			useApp.setState(patch);
-			api.ui.ready("1.0.7");
+			api.ui.ready("1.0.8");
 			if (api.kind === "electron" && !data.local.updateFeedUrl) api.dispatch({
 				type: "local/set",
 				patch: { updateFeedUrl: DEFAULT_UPDATE_FEED }
@@ -12880,28 +12880,28 @@ var FEATURES = [
 		icon: "timer",
 		label: "navToday",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-CvWDxtKr.js"), __vite__mapDeps([0,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./TodayView-BuObEjDa.js"), __vite__mapDeps([0,1]), import.meta.url))
 	},
 	{
 		id: "stats",
 		icon: "chart",
 		label: "navStats",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-D5fMKJ1L.js"), __vite__mapDeps([2,1]), import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./StatsView-Bj8eAmh1.js"), __vite__mapDeps([2,1]), import.meta.url))
 	},
 	{
 		id: "calendar",
 		icon: "calendar",
 		label: "navCalendar",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-CTOffZmJ.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./CalendarView-BouUeWad.js"), [], import.meta.url))
 	},
 	{
 		id: "settings",
 		icon: "gear",
 		label: "navSettings",
 		profiles: ["kapilot", "jakub"],
-		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-CBQP4gHW.js"), [], import.meta.url))
+		component: (0, import_react.lazy)(() => __vitePreload(() => import("./SettingsView-CsX-1qt1.js"), [], import.meta.url))
 	}
 ];
 // src/renderer/src/lib/activity.ts
@@ -13201,6 +13201,7 @@ var P = {
 	film: "M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13ZM8 4v16M16 4v16M4 8h4m-4 4h4m-4 4h4m8-8h4m-4 4h4m-4 4h4",
 	alert: "M12 9v4m0 3.5h.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z",
 	sync: "M20 11a8 8 0 0 0-14.6-4.5M4 13a8 8 0 0 0 14.6 4.5M5 3v4h4m10 14v-4h-4",
+	bell: "M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2ZM10 20.5a2 2 0 0 0 4 0",
 	doc: "M7 3.5h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Zm7 0v4h4M9 12h6m-6 3.5h6",
 	link: "M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1",
 	folder: "M3.5 7A1.5 1.5 0 0 1 5 5.5h4.3l2 2.2H19a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17V7Z",
@@ -13575,8 +13576,16 @@ var S = defineStrings({
 	dueTomorrow: "Jutro",
 	dueYesterday: "Wczoraj",
 	overdue: "Po terminie",
-	notes: "Notatki",
+	notes: "Opis",
 	notesPlaceholder: "Szczegóły, linki, uwagi…",
+	thread: "Notatki",
+	threadOpen: "Notatki i zdjęcia",
+	threadPlaceholder: "Napisz notatkę… Zdjęcie wklejasz Ctrl+V",
+	threadAdd: "Dodaj notatkę",
+	threadImage: "Zdjęcie",
+	threadEmpty: "Brak notatek. Opisz, czego oczekujesz — np. jak ma wyglądać miniaturka — i wklej przykładowe zdjęcie.",
+	threadDelete: "Usuń notatkę",
+	threadDescription: "Opis zadania",
 	order: "Kolejność",
 	moveUp: "Przenieś wyżej",
 	moveDown: "Przenieś niżej",
@@ -13628,8 +13637,16 @@ var S = defineStrings({
 	dueTomorrow: "Tomorrow",
 	dueYesterday: "Yesterday",
 	overdue: "Overdue",
-	notes: "Notes",
+	notes: "Description",
 	notesPlaceholder: "Details, links, remarks…",
+	thread: "Notes",
+	threadOpen: "Notes and pictures",
+	threadPlaceholder: "Write a note… Paste a picture with Ctrl+V",
+	threadAdd: "Add note",
+	threadImage: "Picture",
+	threadEmpty: "No notes yet. Describe what you expect — e.g. how the thumbnail should look — and paste an example picture.",
+	threadDelete: "Delete note",
+	threadDescription: "Task description",
 	order: "Order",
 	moveUp: "Move up",
 	moveDown: "Move down",
@@ -13992,6 +14009,304 @@ var A = defineStrings({
 	activity: "Activity",
 	activityPlaceholder: "e.g. Editing the vlog"
 });
+// src/renderer/src/features/tasks/notes.ts
+var MARK = "[[kapilot-notatki]]";
+function splitNotes(raw) {
+	const s = raw ?? "";
+	const i = s.indexOf(MARK);
+	if (i < 0) return {
+		description: s.trim(),
+		notes: []
+	};
+	let notes = [];
+	try {
+		const parsed = JSON.parse(s.slice(i + 19).trim() || "[]");
+		if (Array.isArray(parsed)) notes = parsed.filter((n) => !!n && typeof n === "object" && typeof n.id === "string" && typeof n.at === "number" && (n.by === "kapilot" || n.by === "jakub")).map((n) => ({
+			...n,
+			text: typeof n.text === "string" ? n.text : "",
+			images: Array.isArray(n.images) ? n.images.filter((x) => typeof x === "string" && x.startsWith("data:image/")) : []
+		}));
+	} catch {}
+	return {
+		description: s.slice(0, i).trim(),
+		notes
+	};
+}
+function joinNotes(description, notes) {
+	const d = description.trim();
+	if (!notes.length) return d || void 0;
+	return `${d}\n${MARK}\n${JSON.stringify(notes)}`;
+}
+function newNoteId() {
+	return `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+}
+// src/renderer/src/features/tasks/image.ts
+async function imageToDataUrl(file, max = 1400, quality = .82) {
+	const bmp = await createImageBitmap(file);
+	const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+	const canvas = document.createElement("canvas");
+	canvas.width = Math.round(bmp.width * k);
+	canvas.height = Math.round(bmp.height * k);
+	const ctx = canvas.getContext("2d");
+	ctx.fillStyle = "#fff";
+	ctx.fillRect(0, 0, canvas.width, canvas.height);
+	ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+	bmp.close?.();
+	return canvas.toDataURL("image/jpeg", quality);
+}
+// src/renderer/src/features/tasks/TaskNotesSheet.tsx
+var NOTES_KEY = "tasks.notesOpen";
+var MAX_IMAGES = 6;
+function openTaskNotes(taskId) {
+	useApp.getState().setDraft(NOTES_KEY, taskId);
+}
+function TaskNotesSheet() {
+	const t = useT(S);
+	const c = useT(core);
+	const locale = useLocale();
+	const [taskId, , close] = useDraft(NOTES_KEY, null);
+	const task = useApp((s) => taskId ? s.data?.tasks[taskId] : void 0);
+	const profile = useApp((s) => s.profile);
+	const dispatch = useApp((s) => s.dispatch);
+	const [text, setText, clearText] = useDraft("tasks.noteText", "");
+	const [images, setImages] = (0, import_react.useState)([]);
+	const [zoom, setZoom] = (0, import_react.useState)(null);
+	const [busy, setBusy] = (0, import_react.useState)(false);
+	const file = (0, import_react.useRef)(null);
+	const list = (0, import_react.useRef)(null);
+	const { description, notes } = splitNotes(task?.notes);
+	(0, import_react.useEffect)(() => {
+		setImages([]);
+	}, [taskId]);
+	(0, import_react.useEffect)(() => {
+		list.current?.scrollTo({ top: list.current.scrollHeight });
+	}, [notes.length, taskId]);
+	if (!taskId || !task || task.deleted) return null;
+	const addFiles = async (files) => {
+		setBusy(true);
+		try {
+			const out = [];
+			for (const f of files) if (f.type.startsWith("image/")) out.push(await imageToDataUrl(f));
+			setImages((prev) => [...prev, ...out].slice(0, MAX_IMAGES));
+		} finally {
+			setBusy(false);
+		}
+	};
+	const submit = () => {
+		if (!text.trim() && !images.length) return;
+		const current = splitNotes(useApp.getState().data?.tasks[task.id]?.notes);
+		const note = {
+			id: newNoteId(),
+			by: profile,
+			at: Date.now(),
+			text: text.trim(),
+			images
+		};
+		dispatch({
+			type: "task/update",
+			id: task.id,
+			patch: { notes: joinNotes(current.description, [...current.notes, note]) }
+		});
+		clearText();
+		setImages([]);
+	};
+	const remove = (id) => {
+		const current = splitNotes(useApp.getState().data?.tasks[task.id]?.notes);
+		dispatch({
+			type: "task/update",
+			id: task.id,
+			patch: { notes: joinNotes(current.description, current.notes.filter((n) => n.id !== id)) }
+		});
+	};
+	const fmt = (ts) => new Date(ts).toLocaleString(locale, {
+		day: "numeric",
+		month: "short",
+		hour: "2-digit",
+		minute: "2-digit"
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sheet, {
+		open: true,
+		onClose: close,
+		width: 500,
+		title: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+			className: "flex items-center gap-2",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+				name: "doc",
+				size: 16,
+				className: "text-accent"
+			}), task.title]
+		}),
+		footer: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			onClick: close,
+			children: c("close")
+		}),
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			"data-testid": "task-notes",
+			children: [
+				description && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "mb-3 rounded-[10px] bg-fill-2 px-3 py-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-[10.5px] font-semibold tracking-wide text-label-2 uppercase",
+						children: t("threadDescription")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "mt-0.5 text-[12.5px] whitespace-pre-wrap text-label",
+						children: description
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					ref: list,
+					className: "-mx-1 max-h-[46vh] overflow-y-auto px-1",
+					children: notes.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "py-4 text-center text-[12.5px] leading-snug text-label-2",
+						children: t("threadEmpty")
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+						className: "flex flex-col gap-3 pb-1",
+						children: notes.map((n) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+							"data-testid": "task-note",
+							className: "group/note flex gap-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Avatar, {
+								who: n.by,
+								size: 26
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0 flex-1",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-baseline gap-2",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[12.5px] font-semibold",
+												children: PROFILES[n.by].name
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "tabular text-[11px] text-label-3",
+												children: fmt(n.at)
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1" }),
+											n.by === profile && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
+												icon: "trash",
+												label: t("threadDelete"),
+												size: 22,
+												className: "opacity-0 transition-opacity group-hover/note:opacity-100 hover:!text-red",
+												onClick: () => remove(n.id)
+											})
+										]
+									}),
+									n.text && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "mt-0.5 text-[13px] leading-snug break-words whitespace-pre-wrap",
+										children: n.text
+									}),
+									n.images.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "mt-1.5 flex flex-wrap gap-1.5",
+										children: n.images.map((src, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setZoom(src),
+											className: "overflow-hidden rounded-[9px] shadow-[0_0_0_0.5px_var(--separator)] transition-transform active:scale-[0.98]",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+												src,
+												alt: "",
+												className: "block max-h-[160px] max-w-[220px] object-cover"
+											})
+										}, i))
+									})
+								]
+							})]
+						}, n.id))
+					})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "mt-3 rounded-[12px] bg-surface shadow-[inset_0_0_0_0.5px_var(--separator)]",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+							"data-testid": "note-input",
+							rows: 3,
+							value: text,
+							placeholder: t("threadPlaceholder"),
+							onChange: (e) => setText(e.target.value),
+							onPaste: (e) => {
+								const files = [...e.clipboardData.files].filter((f) => f.type.startsWith("image/"));
+								if (files.length) {
+									e.preventDefault();
+									addFiles(files);
+								}
+							},
+							onKeyDown: (e) => {
+								if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+									e.preventDefault();
+									submit();
+								}
+							},
+							className: "block w-full resize-none rounded-t-[12px] bg-transparent px-3 pt-2.5 text-[13px] !outline-none placeholder:text-label-3"
+						}),
+						images.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex flex-wrap gap-1.5 px-3 pb-1",
+							children: images.map((src, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "relative",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+									src,
+									alt: "",
+									className: "h-14 w-14 rounded-[8px] object-cover shadow-[0_0_0_0.5px_var(--separator)]"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									"aria-label": c("delete"),
+									onClick: () => setImages((p) => p.filter((_, j) => j !== i)),
+									className: "absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-label text-window shadow",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+										name: "x",
+										size: 10,
+										strokeWidth: 2.6
+									})
+								})]
+							}, i))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 border-t hairline px-2 py-1.5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									size: "sm",
+									variant: "plain",
+									icon: "plus",
+									disabled: busy || images.length >= MAX_IMAGES,
+									onClick: () => file.current?.click(),
+									children: t("threadImage")
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									ref: file,
+									type: "file",
+									accept: "image/*",
+									multiple: true,
+									className: "hidden",
+									onChange: (e) => {
+										const f = [...e.target.files ?? []];
+										e.target.value = "";
+										addFiles(f);
+									}
+								}),
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									size: "sm",
+									variant: "primary",
+									"data-testid": "note-add",
+									disabled: busy || !text.trim() && !images.length,
+									onClick: submit,
+									children: t("threadAdd")
+								})
+							]
+						})
+					]
+				})
+			]
+		})
+	}), zoom && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "animate-fade fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-8",
+		onClick: () => setZoom(null),
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+			src: zoom,
+			alt: "",
+			className: cx("max-h-full max-w-full rounded-[10px] shadow-2xl")
+		})
+	})] });
+}
 // src/renderer/src/features/tasks/TaskCard.tsx
 var lowerFirst = (s) => s.charAt(0).toLocaleLowerCase() + s.slice(1);
 var TaskCard = (0, import_react.memo)(function TaskCard({ task, now, tracked, working, dragging, drop, onEdit, onMove, onDragStart, onDragOver, onDragEnd }) {
@@ -14006,6 +14321,8 @@ var TaskCard = (0, import_react.memo)(function TaskCard({ task, now, tracked, wo
 	const single = target === 1;
 	const done = isDone(task);
 	const color = done ? DONE_COLOR : PRIORITY_COLOR[task.priority];
+	const thread = splitNotes(task.notes);
+	const pics = thread.notes.reduce((n, x) => n + x.images.length, 0);
 	const edited = task.updatedBy !== task.createdBy || task.updatedAt > task.createdAt + 6e4;
 	const commit = () => {
 		if (cancelled.current) {
@@ -14073,6 +14390,18 @@ var TaskCard = (0, import_react.memo)(function TaskCard({ task, now, tracked, wo
 							className: "inline-flex h-6 w-6 items-center justify-center rounded-[7px] text-accent transition-colors hover:bg-fill-2 active:scale-95",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
 								name: "timer",
+								size: 13
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							"aria-label": t("threadOpen"),
+							title: t("threadOpen"),
+							"data-testid": "open-notes",
+							onClick: () => openTaskNotes(task.id),
+							className: "inline-flex h-6 w-6 items-center justify-center rounded-[7px] text-label-2 transition-colors hover:bg-fill-2 hover:text-label active:scale-95",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+								name: "doc",
 								size: 13
 							})
 						}),
@@ -14149,9 +14478,38 @@ var TaskCard = (0, import_react.memo)(function TaskCard({ task, now, tracked, wo
 									now
 								})]
 							}),
-							task.notes?.trim() && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							thread.description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "mt-0.5 line-clamp-2 text-[11.5px] leading-[15px] whitespace-pre-line text-label-2",
-								children: task.notes.trim()
+								children: thread.description
+							}),
+							thread.notes.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								"data-testid": "task-notes-chip",
+								onClick: () => openTaskNotes(task.id),
+								className: "mt-1 inline-flex max-w-full items-center gap-1.5 rounded-[7px] bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] px-1.5 py-0.5 text-left text-[11px] text-accent transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_16%,transparent)]",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+										name: "doc",
+										size: 11,
+										className: "shrink-0"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "shrink-0 font-semibold",
+										children: thread.notes.length
+									}),
+									pics > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "shrink-0",
+										children: [
+											"· ",
+											pics,
+											" 🖼"
+										]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "truncate text-label-2",
+										children: ["· ", thread.notes[thread.notes.length - 1].text || t("threadImage")]
+									})
+								]
 							}),
 							!single && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProgressBar, {
 								value: progressRatio(task),
@@ -14438,7 +14796,7 @@ var draftFromTask = (t) => ({
 	priority: t.priority,
 	target: t.targetCount,
 	due: t.dueDate ?? "",
-	notes: t.notes ?? ""
+	notes: splitNotes(t.notes).description
 });
 function TaskEditSheet({ task, draft, setDraft, onClose, onMove, canUp, canDown }) {
 	const t = useT(S);
@@ -14466,7 +14824,7 @@ function TaskEditSheet({ task, draft, setDraft, onClose, onMove, canUp, canDown 
 				priority: draft.priority,
 				targetCount: draft.target,
 				dueDate: draft.due || void 0,
-				notes: draft.notes.trim() || void 0
+				notes: joinNotes(draft.notes, splitNotes(task.notes).notes)
 			}
 		});
 		onClose();
@@ -14618,7 +14976,7 @@ function TaskEditSheet({ task, draft, setDraft, onClose, onMove, canUp, canDown 
 		})
 	});
 }
-// src/renderer/src/features/tasks/filmGroups.ts
+// src/renderer/src/features/tasks/filmIds.ts
 var FILM_STEPS = [
 	{
 		key: "replayki",
@@ -14665,6 +15023,7 @@ function parseFilmTaskId(id) {
 		step: m[2]
 	} : null;
 }
+// src/renderer/src/features/tasks/filmGroups.ts
 var stepIndex = (step) => {
 	const i = FILM_STEPS.findIndex((s) => s.key === step);
 	return i < 0 ? FILM_STEPS.length : i;
@@ -15219,6 +15578,7 @@ function TaskSidebar() {
 					]
 				})]
 			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TaskNotesSheet, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TaskEditSheet, {
 				task: editTask,
 				draft: edit,
@@ -15400,6 +15760,275 @@ function appInitials(label) {
 	const parts = label.replace(/[^\p{L}\p{N} ]/gu, "").split(" ").filter(Boolean);
 	return ((parts[0]?.[0] ?? "?") + (parts[1]?.[0] ?? "")).toUpperCase();
 }
+// src/renderer/src/features/notifications/strings.ts
+var N = defineStrings({
+	title: "Powiadomienia",
+	empty: "Nic nowego",
+	emptyBody: "Tu pojawi się nowa notatka w zadaniu albo nowy wpis w kalendarzu od drugiej osoby.",
+	markAll: "Oznacz wszystkie jako przeczytane",
+	noteBy: "{who} dodał notatkę",
+	eventBy: "{who} dodał do kalendarza",
+	picture: "zdjęcie"
+}, {
+	title: "Notifications",
+	empty: "Nothing new",
+	emptyBody: "A new note on a task or a new calendar entry from the other person shows up here.",
+	markAll: "Mark all as read",
+	noteBy: "{who} added a note",
+	eventBy: "{who} added to the calendar",
+	picture: "picture"
+});
+// src/renderer/src/features/notifications/useNotifications.ts
+var KEY = (p) => `kapilot:notif:${p}`;
+function load(p) {
+	try {
+		const raw = localStorage.getItem(KEY(p));
+		if (raw) {
+			const s = JSON.parse(raw);
+			if (typeof s.since === "number") return {
+				since: s.since,
+				read: s.read ?? [],
+				toasted: s.toasted ?? []
+			};
+		}
+	} catch {}
+	const fresh = {
+		since: Date.now(),
+		read: [],
+		toasted: []
+	};
+	save(p, fresh);
+	return fresh;
+}
+function save(p, s) {
+	try {
+		localStorage.setItem(KEY(p), JSON.stringify({
+			...s,
+			read: s.read.slice(-500),
+			toasted: s.toasted.slice(-500)
+		}));
+	} catch {}
+}
+function openNotif(n) {
+	const st = useApp.getState();
+	if (n.kind === "note" && n.taskId) st.setDraft(NOTES_KEY, n.taskId);
+	if (n.kind === "event" && n.date) {
+		st.setDraft("calendar.day", n.date);
+		st.setDraft("calendar.month", `${n.date.slice(0, 7)}-01`);
+		st.setDraft("calendar.view", "month");
+		st.setRoute("calendar");
+	}
+}
+function useNotifications() {
+	const t = useT(N);
+	const locale = useLocale();
+	const profile = useApp((s) => s.profile);
+	const tasks = useApp((s) => s.data?.tasks);
+	const events = useApp((s) => s.data?.events);
+	const [stored, setStored] = (0, import_react.useState)(() => load(profile));
+	(0, import_react.useEffect)(() => setStored(load(profile)), [profile]);
+	const items = (0, import_react.useMemo)(() => {
+		const out = [];
+		for (const task of Object.values(tasks ?? {})) {
+			if (task.deleted) continue;
+			for (const n of splitNotes(task.notes).notes) {
+				if (n.by === profile || n.at <= stored.since) continue;
+				out.push({
+					id: `note:${n.id}`,
+					kind: "note",
+					by: n.by,
+					at: n.at,
+					taskId: task.id,
+					image: n.images[0],
+					title: t("noteBy", { who: PROFILES[n.by].name }),
+					body: `${task.title} — ${n.text || (n.images.length ? `📷 ${t("picture")}` : "")}`
+				});
+			}
+		}
+		for (const ev of Object.values(events ?? {})) {
+			if (ev.deleted || ev.createdBy === profile || ev.createdAt <= stored.since) continue;
+			const when = parseKey(ev.date).toLocaleDateString(locale, {
+				weekday: "short",
+				day: "numeric",
+				month: "short"
+			});
+			out.push({
+				id: `ev:${ev.id}`,
+				kind: "event",
+				by: ev.createdBy,
+				at: ev.createdAt,
+				date: ev.date,
+				title: t("eventBy", { who: PROFILES[ev.createdBy].name }),
+				body: `${ev.title} · ${when}${ev.time ? ` ${ev.time}` : ""}`
+			});
+		}
+		return out.sort((a, b) => b.at - a.at).slice(0, 60);
+	}, [
+		tasks,
+		events,
+		profile,
+		stored.since,
+		t,
+		locale
+	]);
+	const read = (0, import_react.useMemo)(() => new Set(stored.read), [stored.read]);
+	const unread = items.filter((n) => !read.has(n.id));
+	const update = (0, import_react.useCallback)((fn) => {
+		setStored((prev) => {
+			const next = fn(prev);
+			save(profile, next);
+			return next;
+		});
+	}, [profile]);
+	const markRead = (0, import_react.useCallback)((ids) => update((s) => ({
+		...s,
+		read: [.../* @__PURE__ */ new Set([...s.read, ...ids])]
+	})), [update]);
+	const toasting = (0, import_react.useRef)(false);
+	(0, import_react.useEffect)(() => {
+		if (toasting.current) return;
+		const fresh = unread.filter((n) => !stored.toasted.includes(n.id));
+		if (!fresh.length) return;
+		update((s) => ({
+			...s,
+			toasted: [...s.toasted, ...fresh.map((n) => n.id)]
+		}));
+		if (typeof Notification === "undefined") return;
+		toasting.current = true;
+		const show = () => {
+			for (const n of fresh.slice(0, 3)) try {
+				const note = new Notification(n.title, {
+					body: n.body,
+					tag: n.id,
+					silent: false
+				});
+				note.onclick = () => {
+					window.focus();
+					openNotif(n);
+					markRead([n.id]);
+				};
+			} catch {}
+			toasting.current = false;
+		};
+		if (Notification.permission === "granted") show();
+		else if (Notification.permission === "default") Notification.requestPermission().then((p) => p === "granted" ? show() : toasting.current = false);
+		else toasting.current = false;
+	}, [
+		unread,
+		stored.toasted,
+		update,
+		markRead
+	]);
+	return {
+		items,
+		unread,
+		read,
+		markRead
+	};
+}
+// src/renderer/src/features/notifications/NotificationsButton.tsx
+/** Sidebar entry with an unread badge; opens the list. */
+function NotificationsButton() {
+	const t = useT(N);
+	const c = useT(core);
+	const locale = useLocale();
+	const { items, unread, read, markRead } = useNotifications();
+	const [open, setOpen] = (0, import_react.useState)(false);
+	const close = () => setOpen(false);
+	const fmt = (ts) => new Date(ts).toLocaleString(locale, {
+		day: "numeric",
+		month: "short",
+		hour: "2-digit",
+		minute: "2-digit"
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+		onClick: () => setOpen(true),
+		"data-testid": "notif-button",
+		className: "flex h-8 w-full items-center gap-2.5 rounded-[8px] px-2.5 text-[13px] font-medium text-label transition-colors duration-150 hover:bg-fill-2",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+				name: "bell",
+				size: 16,
+				className: "text-accent"
+			}),
+			t("title"),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1" }),
+			unread.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				"data-testid": "notif-badge",
+				className: "tabular flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red px-1.5 text-[11px] font-semibold text-white",
+				children: unread.length
+			})
+		]
+	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sheet, {
+		open,
+		onClose: close,
+		width: 440,
+		title: t("title"),
+		footer: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [unread.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			className: "mr-auto",
+			variant: "plain",
+			onClick: () => markRead(unread.map((n) => n.id)),
+			children: t("markAll")
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			onClick: close,
+			children: c("close")
+		})] }),
+		children: items.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmptyState, {
+			icon: "bell",
+			title: t("empty"),
+			body: t("emptyBody")
+		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+			className: "-mx-2 flex max-h-[60vh] flex-col overflow-y-auto",
+			"data-testid": "notif-list",
+			children: items.map((n) => {
+				const isNew = !read.has(n.id);
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					"data-testid": "notif-item",
+					onClick: () => {
+						markRead([n.id]);
+						close();
+						openNotif(n);
+					},
+					className: cx("flex w-full items-start gap-2.5 rounded-[10px] px-2 py-2 text-left transition-colors hover:bg-fill-2", isNew && "bg-[color-mix(in_srgb,var(--accent)_7%,transparent)]"),
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Avatar, {
+							who: n.by,
+							size: 28
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "min-w-0 flex-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "flex items-baseline gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[12.5px] font-semibold",
+									children: n.title
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "tabular text-[11px] text-label-3",
+									children: fmt(n.at)
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "mt-0.5 line-clamp-2 block text-[12.5px] text-label-2",
+								children: n.body
+							})]
+						}),
+						n.image && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: n.image,
+							alt: "",
+							className: "h-10 w-14 shrink-0 rounded-[6px] object-cover"
+						}),
+						isNew && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+							name: n.kind === "event" ? "calendar" : "doc",
+							size: 13,
+							className: "mt-1 shrink-0 text-label-3"
+						})
+					]
+				}) }, n.id);
+			})
+		})
+	})] });
+}
 // src/shared/stats.ts
 /** Seconds of `e` that fall inside [from, to). Entries spanning midnight are clipped per day. */
 function overlap(e, from, to) {
@@ -15556,9 +16185,9 @@ function Sidebar() {
 				className: "px-3",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProfileSwitcher, {})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
 				className: "mt-4 flex flex-col gap-0.5 px-3",
-				children: FEATURES.filter((f) => f.profiles.includes(profile)).map((f) => {
+				children: [FEATURES.filter((f) => f.profiles.includes(profile)).map((f) => {
 					const active = route === f.id;
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						onClick: () => setRoute(f.id),
@@ -15570,7 +16199,7 @@ function Sidebar() {
 							className: active ? "" : "text-accent"
 						}), t(f.label)]
 					}, f.id);
-				})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotificationsButton, {})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "flex-1" }),
 			update?.phase === "ready" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -15602,7 +16231,7 @@ function Sidebar() {
 				className: "flex items-center justify-between px-3 pt-1 pb-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 					className: "text-[10.5px] text-label-3",
-					children: ["v", update?.rendererVersion ?? "1.0.7"]
+					children: ["v", update?.rendererVersion ?? "1.0.8"]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
 					icon: THEME_ICON[theme],
 					label: `Motyw: ${theme}`,

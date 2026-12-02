@@ -1,39 +1,39 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "minShell": "1.0.4",
   "files": [
     {
-      "path": "assets/CalendarView-jKAmA__a.js",
-      "sha256": "83f0136d9e65971e919b47a7ea4838a2b3b47f65a90998a34ce13388c93d7071"
+      "path": "assets/CalendarView-BouUeWad.js",
+      "sha256": "e1633649271d191bd5f3c1b88421284bd8906a44ed203117f7a5d3a19747a631"
     },
     {
-      "path": "assets/DayStrip-B0gN4pyV.js",
-      "sha256": "70ab8d795ec32e440e36f3f5c0cabd0bc64f04c928796a298bb7d48b4a44c18c"
+      "path": "assets/DayStrip-BC-Mfz6o.js",
+      "sha256": "8d4284620c08855849083af5f01dc86c7bb592864365d034c2d8e163b8803b26"
     },
     {
-      "path": "assets/SettingsView-BmvpaY_e.js",
-      "sha256": "2541702599699414d5b61338ea7c654569c5e77234a153b89df789fa1a09e0a4"
+      "path": "assets/SettingsView-CsX-1qt1.js",
+      "sha256": "e4879226ac2bf9f2cbdd8511673303aad80d3d0da7779691ce7ab32f8d27c8b1"
     },
     {
-      "path": "assets/StatsView-DV2L9Tlt.js",
-      "sha256": "13ccd6adfbb811694704f562e9493370b90dfc202346c68a0a37e5b1de070790"
+      "path": "assets/StatsView-Bj8eAmh1.js",
+      "sha256": "f6da78d3542478de6291c3e90e31f34c1294be4ce345ce331fc44f713574b5df"
     },
     {
-      "path": "assets/TodayView-veKScaV4.js",
-      "sha256": "cf5dc9b43c5575818d9772ea749f6cbcd60b3b20274410b9e3df4aa44256f270"
+      "path": "assets/TodayView-BuObEjDa.js",
+      "sha256": "b4aa2cef3b30e539f023592da20f42b64484ea30c161a234200b087586113038"
     },
     {
-      "path": "assets/index-BYJu0Fq-.js",
-      "sha256": "07ab33683e05d2c2b29b642b2a51e11210ebed0e68566a49137e0ae5efeafa80"
+      "path": "assets/index-DMavKY19.css",
+      "sha256": "160cb772899f7a2f366594fcfc33bb9d56266f24f9c7284c81a944b387296311"
     },
     {
-      "path": "assets/index-DBlAa0pg.css",
-      "sha256": "c9d26f6169e39e47ebcc481bc84a4b451e73100f7eaeb9f7fd8143a6328c6f9e"
+      "path": "assets/index-r85UNwJt.js",
+      "sha256": "60740897244d23219c534df62843242a596c2b733a0a5be5cd9bee6a319093d4"
     },
     {
       "path": "index.html",
-      "sha256": "1e8185683dd56b81df7307909e5d7cbd8b74457eade80bdfa0cfd20c31c5d2a0"
+      "sha256": "d0039d6b78ebb571fd5c7da379e4e128543b87b265eba3ec3bd3d0a6a8daf814"
     }
   ],
-  "notes": "Filmy z kalendarza jako grupy w zadaniach: sugerowane kroki (replayki, pocięcie, montaż, miniaturki…) — dodaj albo pomiń. Gdy wszystko zrobione, film trafia do „Gotowe”."
+  "notes": "Notatki ze zdjęciami w zadaniach (ikona dokumentu na karcie zadania, zdjęcie wklejasz Ctrl+V).\nPowiadomienia: nowa notatka albo nowy wpis w kalendarzu od drugiej osoby."
 }

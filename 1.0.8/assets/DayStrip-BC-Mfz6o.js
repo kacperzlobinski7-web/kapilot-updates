@@ -1,4 +1,4 @@
-import { $ as formatDuration, C as SectionHeader, I as useLocale, J as addDays, L as useT, M as require_jsx_runtime, N as cx, P as core, U as useApp, W as useEntries, X as dateKey, _ as EmptyState, b as PRIORITY_COLOR, dt as require_react, f as useAppLabel, ft as __toESM, g as Card, j as Icon, m as A, nt as parseKey, r as dayStats, t as activityBreakdown, u as appColor, y as IconButton } from "./index-BYJu0Fq-.js";
+import { $ as formatDuration, C as SectionHeader, I as useLocale, J as addDays, L as useT, M as require_jsx_runtime, N as cx, P as core, U as useApp, W as useEntries, X as dateKey, _ as EmptyState, b as PRIORITY_COLOR, dt as require_react, f as useAppLabel, ft as __toESM, g as Card, j as Icon, m as A, nt as parseKey, r as dayStats, t as activityBreakdown, u as appColor, y as IconButton } from "./index-r85UNwJt.js";
 // src/renderer/src/components/ActivityList.tsx
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var import_jsx_runtime = require_jsx_runtime();

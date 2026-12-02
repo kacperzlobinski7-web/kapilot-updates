@@ -1,4 +1,4 @@
-import { A as fileToAvatar, E as Tag, F as defineStrings, G as useIsBoss, L as useT, M as require_jsx_runtime, O as TextField, P as core, U as useApp, dt as require_react, ft as __toESM, g as Card, h as Button, k as Avatar, p as hashPin, q as api, w as Segmented, x as Page } from "./index-BYJu0Fq-.js";
+import { A as fileToAvatar, E as Tag, F as defineStrings, G as useIsBoss, L as useT, M as require_jsx_runtime, O as TextField, P as core, U as useApp, dt as require_react, ft as __toESM, g as Card, h as Button, k as Avatar, p as hashPin, q as api, w as Segmented, x as Page } from "./index-r85UNwJt.js";
 // src/renderer/src/features/settings/strings.ts
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var S = defineStrings({
